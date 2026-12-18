@@ -23,6 +23,7 @@ const SAMPLE_PROJECTS: PortfolioProject[] = [
     pushedAt: '2026-12-15T10:00:00Z',
     defaultBranch: 'main',
     isLiveSynced: true,
+    isPrivate: true,
   },
   {
     slug: 'docmind',
@@ -43,6 +44,7 @@ const SAMPLE_PROJECTS: PortfolioProject[] = [
     pushedAt: '2026-12-01T10:00:00Z',
     defaultBranch: 'main',
     isLiveSynced: true,
+    isPrivate: false,
   },
   {
     slug: 'mail-agent',
@@ -63,6 +65,7 @@ const SAMPLE_PROJECTS: PortfolioProject[] = [
     pushedAt: '2026-12-18T08:00:00Z',
     defaultBranch: 'main',
     isLiveSynced: true,
+    isPrivate: false,
   },
 ];
 

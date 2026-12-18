@@ -9,36 +9,6 @@
   },
   "repos": [
     {
-      "name": "dristi-ai-adaptation-engine",
-      "description": "Climate adaptation recommendation engine using hybrid RAG and LangGraph.",
-      "url": "https://github.com/bikeeprajapati/dristi-ai-adaptation-engine",
-      "homepageUrl": null,
-      "primaryLanguage": "Python",
-      "topics": ["portfolio", "langgraph", "rag", "fastapi", "climate-ai"],
-      "stars": 1,
-      "forks": 0,
-      "pushedAt": "2026-12-15T10:00:00Z",
-      "defaultBranch": "main",
-      "isPinned": true,
-      "isFork": false,
-      "isArchived": false
-    },
-    {
-      "name": "dristi-ai-score-card-engine",
-      "description": "Climate resilience scorecard engine combining deterministic metrics with LLM narratives.",
-      "url": "https://github.com/bikeeprajapati/dristi-ai-score-card-engine",
-      "homepageUrl": null,
-      "primaryLanguage": "Python",
-      "topics": ["portfolio", "fastapi", "postgresql", "climate-ai"],
-      "stars": 1,
-      "forks": 0,
-      "pushedAt": "2026-12-12T08:00:00Z",
-      "defaultBranch": "main",
-      "isPinned": true,
-      "isFork": false,
-      "isArchived": false
-    },
-    {
       "name": "Mail-agent",
       "description": "Autonomous email triage and drafting agent built with LangGraph, FastAPI, and PostgreSQL.",
       "url": "https://github.com/bikeeprajapati/Mail-agent",

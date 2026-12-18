@@ -152,4 +152,19 @@ describe('Task 3 GitHub ISR service & fallback', () => {
     const missing = await getProjectBySlug('does-not-exist-slug');
     expect(missing).toBeNull();
   });
+
+  it('never exposes GitHub repo URLs for private repos', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response('rate limited', { status: 403 })
+    );
+
+    const projects = await getMergedProjects();
+    const adaptation = projects.find((p) => p.slug === 'dristi-ai-adaptation-engine');
+    const scorecard = projects.find((p) => p.slug === 'dristi-ai-score-card-engine');
+
+    expect(adaptation?.isPrivate).toBe(true);
+    expect(adaptation?.repoUrl).toBeUndefined();
+    expect(scorecard?.isPrivate).toBe(true);
+    expect(scorecard?.repoUrl).toBeUndefined();
+  });
 });

@@ -47,6 +47,7 @@ export interface PortfolioProject {
   pushedAt: string;
   defaultBranch: string;
   isLiveSynced: boolean;
+  isPrivate: boolean;
 }
 
 export interface PortfolioProjectDetail extends PortfolioProject {
@@ -232,17 +233,18 @@ function buildProjectFromOverride(
     modelsAndStack: mergedStack,
     engineeringTradeoffs: override.engineeringTradeoffs,
     evaluationNotes: override.evaluationNotes,
-    repoUrl: repo?.url ?? override.repoUrl,
+    repoUrl: override.isPrivate ? undefined : (repo?.url ?? override.repoUrl),
     demoUrl: override.demoUrl ?? repo?.homepageUrl ?? undefined,
     dockerUrl: override.dockerUrl,
     hfSpaceId: override.hfSpaceId,
-    stars: repo?.stars ?? 0,
-    forks: repo?.forks ?? 0,
+    stars: override.isPrivate ? 0 : (repo?.stars ?? 0),
+    forks: override.isPrivate ? 0 : (repo?.forks ?? 0),
     primaryLanguage: repo?.primaryLanguage ?? override.modelsAndStack[0] ?? null,
     topics: repo?.topics ?? [],
     pushedAt: repo?.pushedAt ?? getGitHubFallback().capturedAt,
     defaultBranch: repo?.defaultBranch ?? 'main',
-    isLiveSynced: Boolean(repo && !fromFallback),
+    isLiveSynced: Boolean(!override.isPrivate && repo && !fromFallback),
+    isPrivate: Boolean(override.isPrivate),
   };
 }
 
@@ -290,6 +292,7 @@ function buildProjectFromDiscoveredRepo(
     pushedAt: repo.pushedAt,
     defaultBranch: repo.defaultBranch,
     isLiveSynced: !fromFallback,
+    isPrivate: false,
   };
 }
 
@@ -336,6 +339,13 @@ export async function getProjectBySlug(slug: string): Promise<PortfolioProjectDe
 
   const profile = getProfile();
   let readmeMarkdown: string | null = null;
+
+  if (project.isPrivate) {
+    return {
+      ...project,
+      readmeMarkdown: null,
+    };
+  }
 
   try {
     const response = await fetch(

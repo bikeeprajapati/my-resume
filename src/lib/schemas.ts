@@ -94,6 +94,7 @@ export const ProjectOverrideSchema = z.object({
   dockerUrl: z.string().url().optional(),
   hfSpaceId: z.string().min(1).optional(),
   repoUrl: z.string().url().optional(),
+  isPrivate: z.boolean().default(false),
 });
 export type ProjectOverride = z.infer<typeof ProjectOverrideSchema>;
 

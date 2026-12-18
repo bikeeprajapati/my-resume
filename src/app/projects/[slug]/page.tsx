@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Box, CheckCircle2, Cpu, ExternalLink, Github, Layers, Star } from 'lucide-react';
+import { ArrowLeft, Box, CheckCircle2, Cpu, ExternalLink, Github, Layers, Lock, Star } from 'lucide-react';
 import { getMergedProjects, getProjectBySlug } from '@/lib/github';
 import { getHuggingFaceSpaceStatus } from '@/lib/huggingface';
 import { ReadmeViewer } from '@/components/ReadmeViewer';
@@ -90,16 +90,23 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3 border-t border-emerald-500/15 pt-5">
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-[#081713] px-4 py-2 font-mono-hud text-xs font-medium text-white transition hover:border-emerald-400"
-            >
-              <Github className="h-4 w-4 text-emerald-400" />
-              GitHub Repository
-            </a>
+          {project.isPrivate ? (
+            <span className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2 font-mono-hud text-xs text-[#9AA3B5]">
+              <Lock className="h-3.5 w-3.5 text-[#F5C542]" />
+              Private Production Repository
+            </span>
+          ) : (
+            project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-[#081713] px-4 py-2 font-mono-hud text-xs font-medium text-white transition hover:border-emerald-400"
+              >
+                <Github className="h-4 w-4 text-emerald-400" />
+                GitHub Repository
+              </a>
+            )
           )}
           {project.demoUrl && (
             <a

@@ -22,7 +22,7 @@
         "Combined keyword filtering with dense embeddings to prevent cross region policy hallucinations."
       ],
       "evaluationNotes": "Verified citation grounding and schema adherence across regional climate scenarios.",
-      "repoUrl": "https://github.com/bikeeprajapati/dristi-ai-adaptation-engine"
+      "isPrivate": true
     },
     {
       "slug": "dristi-ai-score-card-engine",
@@ -45,7 +45,7 @@
         "Separated scoring logic from narrative generation so model swaps never alter numerical outputs."
       ],
       "evaluationNotes": "Deterministic scoring guarantees identical numerical outputs across repeated runs.",
-      "repoUrl": "https://github.com/bikeeprajapati/dristi-ai-score-card-engine"
+      "isPrivate": true
     },
     {
       "slug": "mail-agent",

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Cpu, ExternalLink, Github, Star } from 'lucide-react';
+import { ArrowUpRight, Cpu, ExternalLink, Github, Lock, Star } from 'lucide-react';
 import type { PortfolioProject } from '@/lib/github';
 
 interface ProjectCardProps {
@@ -65,16 +65,23 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </Link>
 
         <div className="flex items-center gap-3">
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono-hud text-xs text-[#9AA3B5] transition hover:text-white"
-            >
-              <Github className="h-3.5 w-3.5" />
-              Code
-            </a>
+          {project.isPrivate ? (
+            <span className="inline-flex items-center gap-1 font-mono-hud text-xs text-[#9AA3B5]">
+              <Lock className="h-3 w-3 text-[#F5C542]" />
+              Private
+            </span>
+          ) : (
+            project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-mono-hud text-xs text-[#9AA3B5] transition hover:text-white"
+              >
+                <Github className="h-3.5 w-3.5" />
+                Code
+              </a>
+            )
           )}
           {project.demoUrl && (
             <a
