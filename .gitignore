@@ -16,3 +16,7 @@ Thumbs.db
 
 # Node (if any tooling gets added later)
 node_modules/
+
+# Worktrees & local agent scratch
+.worktrees/
+.superpowers/
