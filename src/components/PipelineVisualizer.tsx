@@ -20,11 +20,11 @@ export function PipelineVisualizer({ nodes }: PipelineVisualizerProps) {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: index * 0.08 }}
-            className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/25 bg-[#081713]/90 px-2.5 py-1 text-emerald-200 shadow-[0_0_16px_-6px_rgba(16,185,129,0.45)]"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#00F0FF]/35 bg-[#05151E]/95 px-2.5 py-1 text-[#D4FAFF] shadow-[0_0_18px_-6px_rgba(0,240,255,0.55)]"
           >
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-cyan-400"
+              className="h-1.5 w-1.5 rounded-full bg-[#00FF9D] shadow-[0_0_8px_#00FF9D]"
             />
             {node}
           </motion.span>
@@ -32,11 +32,11 @@ export function PipelineVisualizer({ nodes }: PipelineVisualizerProps) {
           {index < nodes.length - 1 && (
             <span
               aria-hidden="true"
-              className="relative inline-block h-[2px] w-5 overflow-hidden rounded-full bg-emerald-500/25"
+              className="relative inline-block h-[2px] w-6 overflow-hidden rounded-full bg-[#00F0FF]/25"
             >
               <span
-                className="animate-pulse-beam absolute inset-y-0 left-0 w-3 rounded-full bg-gradient-to-r from-emerald-400 via-cyan-300 to-violet-400"
-                style={{ animationDelay: `${index * 0.45}s` }}
+                className="animate-pulse-beam absolute inset-y-0 left-0 w-3.5 rounded-full bg-gradient-to-r from-[#00FF9D] via-[#00F0FF] to-[#A855F7]"
+                style={{ animationDelay: `${index * 0.4}s` }}
               />
             </span>
           )}

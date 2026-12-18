@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #060d0b;
-  --bg-card: #0b1714;
-  --bg-elevated: #122620;
-  --border-subtle: rgba(16, 185, 129, 0.16);
-  --border-bright: rgba(6, 182, 212, 0.36);
-  --text-primary: #e6f4f1;
-  --text-muted: #8ea9a2;
-  --signal-emerald: #10b981;
-  --signal-cyan: #06b6d4;
-  --signal-violet: #8b5cf6;
+  --bg-void: #03070a;
+  --bg-panel: #071117;
+  --bg-elevated: #0c1b24;
+  --neon-cyan: #00f0ff;
+  --neon-emerald: #00ff9d;
+  --neon-violet: #a855f7;
+  --border-cyber: rgba(0, 240, 255, 0.22);
+  --border-hot: rgba(0, 255, 157, 0.55);
+  --text-primary: #eafcff;
+  --text-muted: #7ea8b6;
 }
 
 html {
@@ -18,7 +18,7 @@ html {
 }
 
 body {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-void);
   color: var(--text-primary);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
@@ -28,33 +28,119 @@ body {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* Futuristic cyber grid + subtle CRT scanlines */
 .robotic-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(16, 185, 129, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.055) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
-.signal-gradient-border {
-  position: relative;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.55), rgba(6, 182, 212, 0.55), rgba(139, 92, 246, 0.6));
-  padding: 1px;
-  border-radius: 1rem;
+.scanline-overlay {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 240, 255, 0.025) 3px,
+    transparent 4px
+  );
 }
 
-.signal-gradient-border > .signal-inner {
-  background: var(--bg-card);
-  border-radius: calc(1rem - 1px);
+/* Chamfered sci-fi robotic armor panel */
+.cyber-cut {
+  clip-path: polygon(
+    0 14px,
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
 }
 
 .hud-card {
-  background: linear-gradient(180deg, rgba(11, 23, 20, 0.94), rgba(6, 13, 11, 0.96));
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85);
+  position: relative;
+  background: linear-gradient(160deg, rgba(8, 20, 28, 0.92), rgba(3, 9, 14, 0.96));
+  border: 1px solid var(--border-cyber);
+  box-shadow:
+    inset 0 1px 0 rgba(0, 240, 255, 0.14),
+    0 20px 50px -24px rgba(0, 0, 0, 0.9);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.hud-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    rgba(0, 240, 255, 0.06) 0%,
+    transparent 35%,
+    transparent 65%,
+    rgba(168, 85, 247, 0.06) 100%
+  );
 }
 
 .hud-card:hover {
-  border-color: var(--border-bright);
+  border-color: var(--border-hot);
+  box-shadow:
+    inset 0 1px 0 rgba(0, 255, 157, 0.25),
+    0 0 32px -12px rgba(0, 240, 255, 0.45),
+    0 24px 55px -24px rgba(0, 0, 0, 0.95);
+}
+
+/* Neon animated gradient border */
+.signal-gradient-border {
+  position: relative;
+  background: linear-gradient(120deg, #00ff9d, #00f0ff, #a855f7, #00ff9d);
+  background-size: 260% 260%;
+  animation: neon-border-flow 6s ease infinite;
+  padding: 1.5px;
+  border-radius: 1rem;
+  box-shadow: 0 0 36px -14px rgba(0, 240, 255, 0.5);
+}
+
+.signal-gradient-border > .signal-inner {
+  background: linear-gradient(160deg, #07141c, #040b10);
+  border-radius: calc(1rem - 1.5px);
+}
+
+@keyframes neon-border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Laser scan sweep across hero/background */
+@keyframes laser-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.animate-laser-scan {
+  animation: laser-scan 7.5s linear infinite;
 }
 
 @keyframes pulse-beam {
@@ -75,16 +161,48 @@ body {
 }
 
 .animate-pulse-beam {
-  animation: pulse-beam 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: pulse-beam 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 16s linear infinite;
+}
+
+.neon-text-glow {
+  text-shadow:
+    0 0 22px rgba(0, 240, 255, 0.35),
+    0 0 48px rgba(0, 255, 157, 0.18);
 }
 
 ::selection {
-  background: #10b981;
-  color: #04100d;
+  background: #00f0ff;
+  color: #03070a;
 }
 
 :focus-visible {
-  outline: 2px solid #06b6d4;
+  outline: 2px solid #00f0ff;
   outline-offset: 2px;
 }
 
@@ -93,6 +211,10 @@ body {
     scroll-behavior: auto;
   }
   .animate-pulse-beam,
+  .animate-laser-scan,
+  .animate-spin-slow,
+  .animate-spin-reverse,
+  .signal-gradient-border,
   .animate-pulse,
   .animate-ping {
     animation: none !important;

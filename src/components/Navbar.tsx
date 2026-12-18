@@ -15,12 +15,12 @@ const NAV_ITEMS = [
 
 export function SignalBrandMark() {
   const barColors = [
-    'bg-emerald-400',
+    'bg-[#00FF9D]',
     'bg-emerald-300',
-    'bg-teal-400',
-    'bg-cyan-400',
-    'bg-blue-400',
-    'bg-violet-400',
+    'bg-teal-300',
+    'bg-[#00F0FF]',
+    'bg-sky-400',
+    'bg-[#A855F7]',
   ];
   const barHeights = ['h-3', 'h-5', 'h-4', 'h-6', 'h-4', 'h-5'];
 
@@ -29,7 +29,7 @@ export function SignalBrandMark() {
       {barColors.map((color, idx) => (
         <span
           key={idx}
-          className={`w-[3px] rounded-full ${color} ${barHeights[idx]}`}
+          className={`w-[3px] rounded-full ${color} ${barHeights[idx]} shadow-[0_0_8px_rgba(0,240,255,0.5)]`}
         />
       ))}
     </span>
@@ -51,18 +51,18 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-emerald-500/15 bg-[#060D0B]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[#00F0FF]/20 bg-[#03070A]/85 backdrop-blur-xl">
       <nav
         aria-label="Primary navigation"
         className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6"
       >
         <Link
           href="/#overview"
-          className="group inline-flex items-center gap-3 text-base font-semibold tracking-tight text-[#E6F4F1]"
+          className="group inline-flex items-center gap-3 text-base font-semibold tracking-tight text-[#EAFCFF]"
         >
           <SignalBrandMark />
-          <span className="font-mono-hud text-sm">
-            bikee<span className="text-emerald-400">.ai</span>
+          <span className="font-mono-hud text-sm tracking-wider">
+            BIKEE<span className="text-[#00F0FF]">.AI</span>
           </span>
         </Link>
 
@@ -71,7 +71,7 @@ export function Navbar() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="font-mono-hud text-xs uppercase tracking-wider text-[#8EA9A2] transition-colors hover:text-emerald-300"
+                className="font-mono-hud text-xs uppercase tracking-[0.14em] text-[#7EA8B6] transition-colors hover:text-[#00F0FF]"
               >
                 {item.label}
               </Link>
@@ -79,13 +79,18 @@ export function Navbar() {
           ))}
         </ul>
 
+        <div className="hidden items-center gap-2 rounded-full border border-[#00FF9D]/30 bg-[#00FF9D]/10 px-2.5 py-1 font-mono-hud text-[10px] uppercase tracking-widest text-[#00FF9D] lg:inline-flex">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#00FF9D] animate-pulse" />
+          CORE ONLINE
+        </div>
+
         <button
           type="button"
           aria-label="Toggle navigation menu"
           aria-expanded={open}
           aria-controls="mobile-nav-drawer"
           onClick={() => setOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-emerald-500/25 bg-[#0B1714] p-2 text-emerald-300 transition hover:border-cyan-400/50 md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-[#00F0FF]/35 bg-[#07141C] p-2 text-[#00F0FF] transition hover:border-[#00FF9D] md:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -96,7 +101,7 @@ export function Navbar() {
           id="mobile-nav-drawer"
           role="dialog"
           aria-label="Mobile navigation"
-          className="border-t border-emerald-500/15 bg-[#07110E]/95 px-4 py-4 backdrop-blur-xl md:hidden"
+          className="border-t border-[#00F0FF]/20 bg-[#040C12]/95 px-4 py-4 backdrop-blur-xl md:hidden"
         >
           <ul className="flex flex-col gap-2">
             {NAV_ITEMS.map((item) => (
@@ -104,7 +109,7 @@ export function Navbar() {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg border border-transparent px-3 py-2.5 font-mono-hud text-xs uppercase tracking-wider text-[#C6DFD9] transition hover:border-emerald-500/25 hover:bg-[#0E1E1A] hover:text-emerald-300"
+                  className="block rounded-lg border border-transparent px-3 py-2.5 font-mono-hud text-xs uppercase tracking-wider text-[#C6F0F8] transition hover:border-[#00F0FF]/30 hover:bg-[#081A24] hover:text-[#00FF9D]"
                 >
                   {item.label}
                 </Link>
