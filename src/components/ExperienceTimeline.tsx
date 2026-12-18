@@ -10,51 +10,54 @@ export function ExperienceTimeline({ experience, education }: ExperienceTimeline
   return (
     <section id="experience" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <div className="mb-8">
-        <span className="inline-block rounded-sm bg-[#FFB800] px-2.5 py-0.5 font-mono-hud text-[11px] font-bold uppercase tracking-widest text-[#0A0B0F]">
-          STUDIO HISTORY
+        <span className="font-mono-hud text-xs font-semibold uppercase tracking-[0.2em] text-[#F5C542]">
+          03 // Background
         </span>
-        <h2 className="font-display mt-2 text-4xl uppercase tracking-wide text-white sm:text-5xl">
-          MISSION <span className="text-[#FF3B30]">TIMELINE</span>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Experience and Education
         </h2>
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="space-y-5 lg:col-span-2">
-          <div className="flex items-center gap-2 font-mono-hud text-xs font-bold uppercase tracking-wider text-[#FFB800]">
+          <div className="flex items-center gap-2 font-mono-hud text-xs font-semibold uppercase tracking-wider text-[#F5C542]">
             <Briefcase className="h-4 w-4" />
-            Field Experience
+            Work Experience
           </div>
 
-          <div className="relative space-y-5 border-l-2 border-[#FFB800]/50 pl-6">
+          <div className="relative space-y-5 border-l border-white/15 pl-6">
             {experience.map((item) => (
-              <article key={item.id} className="dispatch-panel relative rounded-xl p-5 sm:p-6">
+              <article
+                key={item.id}
+                className="relative rounded-xl border border-white/10 bg-[#11141C]/90 p-5 sm:p-6"
+              >
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[32px] top-6 h-3.5 w-3.5 rounded-sm border-2 border-[#0A0B0F] ${
-                    item.current ? 'bg-[#FF3B30]' : 'bg-[#FFB800]'
+                  className={`absolute -left-[30px] top-6 h-3 w-3 rounded-full border-2 border-[#0A0B0F] ${
+                    item.current ? 'bg-[#F5C542]' : 'bg-white/40'
                   }`}
                 />
 
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <h3 className="font-display text-2xl uppercase tracking-wide text-white">
-                      {item.role} · <span className="text-[#FFB800]">{item.company}</span>
+                    <h3 className="text-lg font-bold text-white">
+                      {item.role} · <span className="text-[#F5C542]">{item.company}</span>
                     </h3>
                     <p className="font-mono-hud text-xs text-[#9AA3B5]">
                       {item.type} · {item.location}
                     </p>
                   </div>
-                  <span className="rounded-sm bg-[#2D7FF9]/20 px-2.5 py-0.5 font-mono-hud text-[11px] font-bold text-[#93C5FD]">
+                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-0.5 font-mono-hud text-[11px] text-[#CBD2E0]">
                     {item.period}
                   </span>
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-[#D0D5E2]">{item.summary}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#CBD2E0]">{item.summary}</p>
 
-                <ul className="mt-3 space-y-1.5 text-sm text-[#B4BCCB]">
+                <ul className="mt-3 space-y-1.5 text-sm text-[#A7B0C2]">
                   {item.highlights.map((highlight) => (
                     <li key={highlight} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#FF3B30]" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F5C542]" />
                       <span>{highlight}</span>
                     </li>
                   ))}
@@ -64,7 +67,7 @@ export function ExperienceTimeline({ experience, education }: ExperienceTimeline
                   {item.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-sm border border-white/15 bg-black/40 px-2 py-0.5 font-mono-hud text-[11px] text-[#D0D5E2]"
+                      className="rounded-md border border-white/10 bg-black/35 px-2 py-0.5 font-mono-hud text-[11px] text-[#CBD2E0]"
                     >
                       {tech}
                     </span>
@@ -76,29 +79,30 @@ export function ExperienceTimeline({ experience, education }: ExperienceTimeline
         </div>
 
         <div className="space-y-5">
-          <div className="flex items-center gap-2 font-mono-hud text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+          <div className="flex items-center gap-2 font-mono-hud text-xs font-semibold uppercase tracking-wider text-[#93C5FD]">
             <GraduationCap className="h-4 w-4 text-[#2D7FF9]" />
-            Academy Credentials
+            Education
           </div>
 
           {education.map((edu) => (
-            <article key={edu.id} className="dispatch-panel rounded-xl p-5 sm:p-6">
-              <span className="inline-block rounded-sm bg-[#2D7FF9] px-2.5 py-0.5 font-mono-hud text-[11px] font-bold uppercase text-white">
-                Class of {edu.graduationDate}
+            <article
+              key={edu.id}
+              className="rounded-xl border border-white/10 bg-[#11141C]/90 p-5 sm:p-6"
+            >
+              <span className="inline-block rounded-full border border-[#2D7FF9]/40 bg-[#2D7FF9]/15 px-3 py-0.5 font-mono-hud text-[11px] text-[#93C5FD]">
+                Graduating {edu.graduationDate}
               </span>
-              <h3 className="font-display mt-3 text-2xl uppercase tracking-wide text-white">
-                {edu.institution}
-              </h3>
-              <p className="font-mono-hud text-xs font-bold text-[#FFB800]">{edu.degree}</p>
+              <h3 className="mt-3 text-xl font-bold text-white">{edu.institution}</h3>
+              <p className="font-mono-hud text-xs font-medium text-[#F5C542]">{edu.degree}</p>
               <p className="font-mono-hud text-xs text-[#9AA3B5]">
                 {edu.university} · {edu.location}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-[#CBD2E0]">{edu.summary}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#A7B0C2]">{edu.summary}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {edu.focusAreas.map((area) => (
                   <span
                     key={area}
-                    className="rounded-sm border border-[#2D7FF9]/35 bg-[#2D7FF9]/15 px-2 py-0.5 font-mono-hud text-[11px] text-[#93C5FD]"
+                    className="rounded-md border border-white/10 bg-black/35 px-2 py-0.5 font-mono-hud text-[11px] text-[#CBD2E0]"
                   >
                     {area}
                   </span>

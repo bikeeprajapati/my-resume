@@ -45,14 +45,14 @@ export default async function HomePage() {
 
       <ResumeSection profile={profile} />
 
-      <footer id="contact" className="mx-auto max-w-6xl border-t-2 border-white/15 px-4 pt-14 sm:px-6">
+      <footer id="contact" className="mx-auto max-w-6xl border-t border-white/10 px-4 pt-14 sm:px-6">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span className="inline-block rounded-sm bg-[#FF3B30] px-2.5 py-0.5 font-mono-hud text-[11px] font-bold uppercase tracking-widest text-white">
-              OPEN CHANNEL
+            <span className="font-mono-hud text-xs font-semibold uppercase tracking-[0.2em] text-[#F5C542]">
+              05 // Contact
             </span>
-            <h2 className="font-display mt-2 text-4xl uppercase tracking-wide text-white sm:text-5xl">
-              SEND A <span className="text-[#FFB800]">DISPATCH</span>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Get in Touch
             </h2>
           </div>
           <div className="flex flex-wrap gap-4 font-mono-hud text-xs font-bold text-[#CBD2E0]">

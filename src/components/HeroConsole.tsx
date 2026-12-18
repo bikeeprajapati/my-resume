@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
@@ -205,16 +206,16 @@ export function HeroConsole({ profile, telemetry, hfStatus }: HeroConsoleProps) 
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="#flagship"
-                className="inline-flex items-center gap-2 rounded-md border-2 border-[#0A0B0F] bg-[#F5C542] px-5 py-2.5 font-mono-hud text-xs font-bold uppercase tracking-wider text-[#0A0B0F] shadow-[4px_4px_0_#000] transition hover:brightness-110"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#F5C542] px-5 py-2.5 text-sm font-semibold text-[#0A0B0F] shadow-lg transition hover:brightness-110"
               >
-                Meet the AI Squad
+                View Projects
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href={profile.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border-2 border-[#F5C542]/60 bg-black/70 px-4 py-2.5 font-mono-hud text-xs font-bold uppercase text-[#F5C542] backdrop-blur transition hover:bg-[#F5C542] hover:text-[#0A0B0F]"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-black/65 px-4 py-2.5 text-sm font-medium text-white backdrop-blur transition hover:border-[#F5C542] hover:text-[#F5C542]"
               >
                 <FileText className="h-4 w-4" />
                 Résumé
@@ -223,7 +224,7 @@ export function HeroConsole({ profile, telemetry, hfStatus }: HeroConsoleProps) 
                 href={profile.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border-2 border-white/25 bg-black/70 px-4 py-2.5 font-mono-hud text-xs font-bold uppercase text-white backdrop-blur transition hover:border-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-black/65 px-4 py-2.5 text-sm font-medium text-[#D0D5E2] backdrop-blur transition hover:border-white hover:text-white"
               >
                 <Github className="h-4 w-4" />
                 GitHub
@@ -234,9 +235,9 @@ export function HeroConsole({ profile, telemetry, hfStatus }: HeroConsoleProps) 
           <div className="mt-6 flex justify-center">
             <a
               href="#telemetry"
-              className="inline-flex items-center gap-1.5 font-mono-hud text-[10px] font-bold uppercase tracking-[0.25em] text-[#F5C542]/80 transition hover:text-white"
+              className="inline-flex items-center gap-1.5 font-mono-hud text-[10px] font-medium uppercase tracking-[0.25em] text-[#F5C542]/80 transition hover:text-white"
             >
-              SCROLL TO DISPATCH
+              SCROLL TO EXPLORE
               <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
             </a>
           </div>

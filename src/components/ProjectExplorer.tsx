@@ -77,16 +77,16 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
     <section id="explorer" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="inline-block rounded-sm bg-[#2D7FF9] px-2.5 py-0.5 font-mono-hud text-[11px] font-bold uppercase tracking-widest text-white">
-            CASE ARCHIVE
+          <span className="font-mono-hud text-xs font-semibold uppercase tracking-[0.2em] text-[#F5C542]">
+            02 // Repository Index
           </span>
-          <h2 className="font-display mt-2 text-4xl uppercase tracking-wide text-white sm:text-5xl">
-            ALL <span className="text-[#FFB800]">REPOSITORIES</span>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Projects and Synced Repositories
           </h2>
         </div>
 
         <div className="flex items-center gap-2 font-mono-hud text-xs text-[#9AA3B5]">
-          <SlidersHorizontal className="h-3.5 w-3.5 text-[#FFB800]" />
+          <SlidersHorizontal className="h-3.5 w-3.5 text-[#F5C542]" />
           <label htmlFor="project-sort" className="sr-only">
             Sort projects
           </label>
@@ -95,7 +95,7 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
             aria-label="Sort projects"
             value={sortBy}
             onChange={(event) => setSortBy(event.target.value as SortMode)}
-            className="rounded-md border-2 border-white/20 bg-[#13161E] px-3 py-2 font-mono-hud text-xs font-bold text-white focus:border-[#FFB800]"
+            className="rounded-lg border border-white/15 bg-[#11141C] px-3 py-2 font-mono-hud text-xs text-white focus:border-[#F5C542]"
           >
             <option value="featured">Sort: Featured</option>
             <option value="recent">Sort: Recently Updated</option>
@@ -104,7 +104,7 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
         </div>
       </div>
 
-      <div className="dispatch-panel mb-6 space-y-4 rounded-xl p-4 sm:p-5">
+      <div className="mb-6 space-y-4 rounded-xl border border-white/10 bg-[#11141C]/90 p-4 sm:p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by AI category">
             {CATEGORIES.map((cat) => {
@@ -114,10 +114,10 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`rounded-md border-2 px-3 py-1.5 font-mono-hud text-xs font-bold transition ${
+                  className={`rounded-lg border px-3 py-1.5 font-mono-hud text-xs font-medium transition ${
                     active
-                      ? 'border-[#FFB800] bg-[#FFB800] text-[#0A0B0F]'
-                      : 'border-white/15 bg-[#0A0B0F] text-[#9AA3B5] hover:border-white/40 hover:text-white'
+                      ? 'border-[#F5C542] bg-[#F5C542] text-[#0A0B0F]'
+                      : 'border-white/10 bg-[#0A0B0F] text-[#9AA3B5] hover:border-white/30 hover:text-white'
                   }`}
                 >
                   {cat}
@@ -133,14 +133,14 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
               aria-label="Search projects"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search case files..."
-              className="w-full rounded-md border-2 border-white/15 bg-[#0A0B0F] py-2 pl-9 pr-3 font-mono-hud text-xs text-white placeholder:text-[#6B7487] focus:border-[#FFB800] focus:outline-none"
+              placeholder="Search projects or stack..."
+              className="w-full rounded-lg border border-white/15 bg-[#0A0B0F] py-2 pl-9 pr-3 font-mono-hud text-xs text-white placeholder:text-[#6B7487] focus:border-[#F5C542] focus:outline-none"
             />
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3">
-          <span className="mr-1 font-mono-hud text-[10px] font-bold uppercase tracking-widest text-[#9AA3B5]">
+          <span className="mr-1 font-mono-hud text-[10px] uppercase tracking-widest text-[#9AA3B5]">
             Stack:
           </span>
           {topTechChips.map((tech) => {
@@ -150,10 +150,10 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
                 key={tech}
                 type="button"
                 onClick={() => setSelectedTech((prev) => (prev === tech ? null : tech))}
-                className={`rounded-sm border px-2.5 py-0.5 font-mono-hud text-[11px] font-bold transition ${
+                className={`rounded-full border px-2.5 py-0.5 font-mono-hud text-[11px] transition ${
                   active
-                    ? 'border-[#FF3B30] bg-[#FF3B30] text-white'
-                    : 'border-white/15 bg-[#0A0B0F] text-[#9AA3B5] hover:border-[#FFB800] hover:text-[#FFB800]'
+                    ? 'border-[#F5C542] bg-[#F5C542]/20 text-[#F5C542]'
+                    : 'border-white/10 bg-[#0A0B0F] text-[#9AA3B5] hover:border-white/30 hover:text-white'
                 }`}
               >
                 {tech}
@@ -164,7 +164,7 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
       </div>
 
       {filteredProjects.length === 0 ? (
-        <div className="dispatch-panel rounded-xl p-10 text-center">
+        <div className="rounded-xl border border-white/10 bg-[#11141C] p-10 text-center">
           <p className="font-mono-hud text-sm text-[#9AA3B5]">
             No projects match the active filters.
           </p>
@@ -175,7 +175,7 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
               setSelectedTech(null);
               setQuery('');
             }}
-            className="mt-4 rounded-md bg-[#FFB800] px-4 py-2 font-mono-hud text-xs font-bold uppercase text-[#0A0B0F]"
+            className="mt-4 rounded-lg bg-[#F5C542] px-4 py-2 font-mono-hud text-xs font-semibold text-[#0A0B0F]"
           >
             Reset Filters
           </button>
