@@ -74,19 +74,19 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
   }, [projects, category, selectedTech, query, sortBy]);
 
   return (
-    <section id="explorer" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <section id="explorer" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="space-y-2">
-          <span className="font-mono-hud text-xs uppercase tracking-widest text-cyan-400">
-            02 :: Interactive Repository Explorer
+        <div>
+          <span className="inline-block rounded-sm bg-[#2D7FF9] px-2.5 py-0.5 font-mono-hud text-[11px] font-bold uppercase tracking-widest text-white">
+            CASE ARCHIVE
           </span>
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            All Systems and Synced Repositories
+          <h2 className="font-display mt-2 text-4xl uppercase tracking-wide text-white sm:text-5xl">
+            ALL <span className="text-[#FFB800]">REPOSITORIES</span>
           </h2>
         </div>
 
-        <div className="flex items-center gap-2 font-mono-hud text-xs text-[#8EA9A2]">
-          <SlidersHorizontal className="h-3.5 w-3.5 text-emerald-400" />
+        <div className="flex items-center gap-2 font-mono-hud text-xs text-[#9AA3B5]">
+          <SlidersHorizontal className="h-3.5 w-3.5 text-[#FFB800]" />
           <label htmlFor="project-sort" className="sr-only">
             Sort projects
           </label>
@@ -95,7 +95,7 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
             aria-label="Sort projects"
             value={sortBy}
             onChange={(event) => setSortBy(event.target.value as SortMode)}
-            className="rounded-lg border border-emerald-500/25 bg-[#0B1714] px-3 py-2 font-mono-hud text-xs text-[#E6F4F1] focus:border-cyan-400"
+            className="rounded-md border-2 border-white/20 bg-[#13161E] px-3 py-2 font-mono-hud text-xs font-bold text-white focus:border-[#FFB800]"
           >
             <option value="featured">Sort: Featured</option>
             <option value="recent">Sort: Recently Updated</option>
@@ -104,8 +104,7 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
         </div>
       </div>
 
-      {/* Category & Search Controls */}
-      <div className="mb-6 space-y-4 rounded-2xl border border-emerald-500/15 bg-[#081310]/85 p-4 sm:p-5">
+      <div className="dispatch-panel mb-6 space-y-4 rounded-xl p-4 sm:p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by AI category">
             {CATEGORIES.map((cat) => {
@@ -115,10 +114,10 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`rounded-lg border px-3 py-1.5 font-mono-hud text-xs transition ${
+                  className={`rounded-md border-2 px-3 py-1.5 font-mono-hud text-xs font-bold transition ${
                     active
-                      ? 'border-emerald-400 bg-emerald-500/15 text-emerald-200'
-                      : 'border-emerald-500/15 bg-[#0B1714] text-[#8EA9A2] hover:border-cyan-400/40 hover:text-white'
+                      ? 'border-[#FFB800] bg-[#FFB800] text-[#0A0B0F]'
+                      : 'border-white/15 bg-[#0A0B0F] text-[#9AA3B5] hover:border-white/40 hover:text-white'
                   }`}
                 >
                   {cat}
@@ -128,20 +127,20 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
           </div>
 
           <div className="relative w-full lg:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7E9A93]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9AA3B5]" />
             <input
               type="search"
               aria-label="Search projects"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search stack or system..."
-              className="w-full rounded-lg border border-emerald-500/20 bg-[#060D0B] py-2 pl-9 pr-3 font-mono-hud text-xs text-[#E6F4F1] placeholder:text-[#6D8881] focus:border-cyan-400 focus:outline-none"
+              placeholder="Search case files..."
+              className="w-full rounded-md border-2 border-white/15 bg-[#0A0B0F] py-2 pl-9 pr-3 font-mono-hud text-xs text-white placeholder:text-[#6B7487] focus:border-[#FFB800] focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-emerald-500/10 pt-3">
-          <span className="mr-1 font-mono-hud text-[10px] uppercase tracking-widest text-[#7E9A93]">
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3">
+          <span className="mr-1 font-mono-hud text-[10px] font-bold uppercase tracking-widest text-[#9AA3B5]">
             Stack:
           </span>
           {topTechChips.map((tech) => {
@@ -151,10 +150,10 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
                 key={tech}
                 type="button"
                 onClick={() => setSelectedTech((prev) => (prev === tech ? null : tech))}
-                className={`rounded-full border px-2.5 py-0.5 font-mono-hud text-[11px] transition ${
+                className={`rounded-sm border px-2.5 py-0.5 font-mono-hud text-[11px] font-bold transition ${
                   active
-                    ? 'border-cyan-400 bg-cyan-500/15 text-cyan-200'
-                    : 'border-emerald-500/15 bg-[#0B1714] text-[#8EA9A2] hover:border-emerald-400/40 hover:text-emerald-200'
+                    ? 'border-[#FF3B30] bg-[#FF3B30] text-white'
+                    : 'border-white/15 bg-[#0A0B0F] text-[#9AA3B5] hover:border-[#FFB800] hover:text-[#FFB800]'
                 }`}
               >
                 {tech}
@@ -165,8 +164,8 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
       </div>
 
       {filteredProjects.length === 0 ? (
-        <div className="hud-card rounded-2xl p-10 text-center">
-          <p className="font-mono-hud text-sm text-[#8EA9A2]">
+        <div className="dispatch-panel rounded-xl p-10 text-center">
+          <p className="font-mono-hud text-sm text-[#9AA3B5]">
             No projects match the active filters.
           </p>
           <button
@@ -176,7 +175,7 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
               setSelectedTech(null);
               setQuery('');
             }}
-            className="mt-4 rounded-lg border border-emerald-400/35 bg-emerald-500/10 px-4 py-2 font-mono-hud text-xs text-emerald-200 transition hover:bg-emerald-500/20"
+            className="mt-4 rounded-md bg-[#FFB800] px-4 py-2 font-mono-hud text-xs font-bold uppercase text-[#0A0B0F]"
           >
             Reset Filters
           </button>

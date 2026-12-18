@@ -37,7 +37,7 @@ export function ContactForm({ directEmail }: ContactFormProps) {
       }
 
       setStatus('success');
-      setFeedback('Message transmitted. I will reply as soon as possible.');
+      setFeedback('Dispatch transmitted. I will reply as soon as possible.');
       setName('');
       setEmail('');
       setMessage('');
@@ -49,10 +49,10 @@ export function ContactForm({ directEmail }: ContactFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="hud-card space-y-4 rounded-2xl p-6 sm:p-8">
+    <form onSubmit={handleSubmit} className="dispatch-panel space-y-4 rounded-xl p-6 sm:p-8">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="block font-mono-hud text-xs text-[#9BB7B0]">
+          <label htmlFor="contact-name" className="block font-mono-hud text-xs font-bold uppercase text-[#CBD2E0]">
             Name
           </label>
           <input
@@ -63,12 +63,12 @@ export function ContactForm({ directEmail }: ContactFormProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="mt-1.5 w-full rounded-lg border border-emerald-500/20 bg-[#060D0B] px-3.5 py-2.5 text-sm text-white placeholder:text-[#637F78] focus:border-cyan-400 focus:outline-none"
+            className="mt-1.5 w-full rounded-md border-2 border-white/15 bg-[#0A0B0F] px-3.5 py-2.5 text-sm text-white placeholder:text-[#6B7487] focus:border-[#FFB800] focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="contact-email" className="block font-mono-hud text-xs text-[#9BB7B0]">
+          <label htmlFor="contact-email" className="block font-mono-hud text-xs font-bold uppercase text-[#CBD2E0]">
             Email
           </label>
           <input
@@ -78,20 +78,20 @@ export function ContactForm({ directEmail }: ContactFormProps) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="mt-1.5 w-full rounded-lg border border-emerald-500/20 bg-[#060D0B] px-3.5 py-2.5 text-sm text-white placeholder:text-[#637F78] focus:border-cyan-400 focus:outline-none"
+            className="mt-1.5 w-full rounded-md border-2 border-white/15 bg-[#0A0B0F] px-3.5 py-2.5 text-sm text-white placeholder:text-[#6B7487] focus:border-[#FFB800] focus:outline-none"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="contact-inquiry" className="block font-mono-hud text-xs text-[#9BB7B0]">
+        <label htmlFor="contact-inquiry" className="block font-mono-hud text-xs font-bold uppercase text-[#CBD2E0]">
           Inquiry Type
         </label>
         <select
           id="contact-inquiry"
           value={inquiryType}
           onChange={(e) => setInquiryType(e.target.value)}
-          className="mt-1.5 w-full rounded-lg border border-emerald-500/20 bg-[#060D0B] px-3.5 py-2.5 font-mono-hud text-xs text-white focus:border-cyan-400 focus:outline-none"
+          className="mt-1.5 w-full rounded-md border-2 border-white/15 bg-[#0A0B0F] px-3.5 py-2.5 font-mono-hud text-xs font-bold text-white focus:border-[#FFB800] focus:outline-none"
         >
           <option value="AI Engineering Role">AI Engineering Role</option>
           <option value="Contract Advisory">Contract Advisory</option>
@@ -101,7 +101,7 @@ export function ContactForm({ directEmail }: ContactFormProps) {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block font-mono-hud text-xs text-[#9BB7B0]">
+        <label htmlFor="contact-message" className="block font-mono-hud text-xs font-bold uppercase text-[#CBD2E0]">
           Message
         </label>
         <textarea
@@ -111,12 +111,11 @@ export function ContactForm({ directEmail }: ContactFormProps) {
           minLength={10}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell me about the role, system, or project."
-          className="mt-1.5 w-full rounded-lg border border-emerald-500/20 bg-[#060D0B] px-3.5 py-2.5 text-sm text-white placeholder:text-[#637F78] focus:border-cyan-400 focus:outline-none"
+          placeholder="Tell me about the role, system, or mission."
+          className="mt-1.5 w-full rounded-md border-2 border-white/15 bg-[#0A0B0F] px-3.5 py-2.5 text-sm text-white placeholder:text-[#6B7487] focus:border-[#FFB800] focus:outline-none"
         />
       </div>
 
-      {/* Hidden honeypot field */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website">Website</label>
         <input
@@ -133,29 +132,29 @@ export function ContactForm({ directEmail }: ContactFormProps) {
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-emerald-400 to-cyan-400 px-5 py-2.5 text-sm font-semibold text-[#04120E] transition hover:brightness-110 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-md border-2 border-[#0A0B0F] bg-[#FFB800] px-6 py-2.5 font-mono-hud text-xs font-bold uppercase tracking-wider text-[#0A0B0F] shadow-[4px_4px_0_#000] transition hover:brightness-110 disabled:opacity-60"
         >
           <Send className="h-4 w-4" />
-          {status === 'submitting' ? 'Transmitting...' : 'Send Message'}
+          {status === 'submitting' ? 'Transmitting...' : 'Send Dispatch'}
         </button>
 
         <a
           href={`mailto:${directEmail}`}
-          className="inline-flex items-center gap-1.5 font-mono-hud text-xs text-[#8EA9A2] transition hover:text-emerald-300"
+          className="inline-flex items-center gap-1.5 font-mono-hud text-xs text-[#9AA3B5] transition hover:text-[#FFB800]"
         >
-          <Mail className="h-3.5 w-3.5" />
+          <Mail className="h-3.5 w-3.5 text-[#FF3B30]" />
           Or email {directEmail}
         </a>
       </div>
 
       {status === 'success' && (
-        <p className="inline-flex items-center gap-2 font-mono-hud text-xs text-emerald-300">
+        <p className="inline-flex items-center gap-2 font-mono-hud text-xs font-bold text-[#22C55E]">
           <CheckCircle2 className="h-4 w-4" />
           {feedback}
         </p>
       )}
       {status === 'error' && (
-        <p role="alert" className="font-mono-hud text-xs text-amber-300">
+        <p role="alert" className="font-mono-hud text-xs font-bold text-[#FF3B30]">
           {feedback}
         </p>
       )}

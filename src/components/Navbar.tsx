@@ -2,36 +2,24 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
+import { Menu, Radio, X } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { label: 'Overview', href: '/#overview' },
-  { label: 'AI Systems', href: '/#flagship' },
+  { label: 'Dispatch', href: '/#overview' },
+  { label: 'Squad', href: '/#flagship' },
   { label: 'Repos', href: '/#explorer' },
-  { label: 'Experience', href: '/#experience' },
+  { label: 'History', href: '/#experience' },
   { label: 'Résumé', href: '/#resume' },
   { label: 'Contact', href: '/#contact' },
 ];
 
 export function SignalBrandMark() {
-  const barColors = [
-    'bg-[#00FF9D]',
-    'bg-emerald-300',
-    'bg-teal-300',
-    'bg-[#00F0FF]',
-    'bg-sky-400',
-    'bg-[#A855F7]',
-  ];
-  const barHeights = ['h-3', 'h-5', 'h-4', 'h-6', 'h-4', 'h-5'];
-
   return (
-    <span className="inline-flex items-end gap-[2.5px]" aria-hidden="true">
-      {barColors.map((color, idx) => (
-        <span
-          key={idx}
-          className={`w-[3px] rounded-full ${color} ${barHeights[idx]} shadow-[0_0_8px_rgba(0,240,255,0.5)]`}
-        />
-      ))}
+    <span
+      aria-hidden="true"
+      className="inline-flex h-7 w-7 items-center justify-center rounded-sm border-2 border-[#0A0B0F] bg-[#FFB800] text-[#0A0B0F] shadow-[2px_2px_0_#FF3B30]"
+    >
+      <Radio className="h-4 w-4" />
     </span>
   );
 }
@@ -51,27 +39,28 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#00F0FF]/20 bg-[#03070A]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b-2 border-white/15 bg-[#0A0B0F]/92 backdrop-blur-md">
+      <div aria-hidden="true" className="hazard-stripe h-1 w-full opacity-90" />
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6"
+        className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6"
       >
         <Link
           href="/#overview"
-          className="group inline-flex items-center gap-3 text-base font-semibold tracking-tight text-[#EAFCFF]"
+          className="inline-flex items-center gap-3 text-white"
         >
           <SignalBrandMark />
-          <span className="font-mono-hud text-sm tracking-wider">
-            BIKEE<span className="text-[#00F0FF]">.AI</span>
+          <span className="font-display text-xl uppercase tracking-wider">
+            BIKEE<span className="text-[#FFB800]">.DISPATCH</span>
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-7 md:flex">
+        <ul className="hidden items-center gap-6 md:flex">
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="font-mono-hud text-xs uppercase tracking-[0.14em] text-[#7EA8B6] transition-colors hover:text-[#00F0FF]"
+                className="font-mono-hud text-xs font-bold uppercase tracking-widest text-[#9AA3B5] transition-colors hover:text-[#FFB800]"
               >
                 {item.label}
               </Link>
@@ -79,9 +68,9 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-2 rounded-full border border-[#00FF9D]/30 bg-[#00FF9D]/10 px-2.5 py-1 font-mono-hud text-[10px] uppercase tracking-widest text-[#00FF9D] lg:inline-flex">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#00FF9D] animate-pulse" />
-          CORE ONLINE
+        <div className="hidden items-center gap-2 rounded-sm border border-[#FF3B30] bg-[#FF3B30]/15 px-2.5 py-1 font-mono-hud text-[10px] font-bold uppercase tracking-widest text-[#FF6B63] lg:inline-flex">
+          <span className="h-2 w-2 rounded-full bg-[#FF3B30] animate-pulse" />
+          ON AIR // KTM
         </div>
 
         <button
@@ -90,7 +79,7 @@ export function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-nav-drawer"
           onClick={() => setOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-[#00F0FF]/35 bg-[#07141C] p-2 text-[#00F0FF] transition hover:border-[#00FF9D] md:hidden"
+          className="inline-flex items-center justify-center rounded-md border-2 border-white/25 bg-[#13161E] p-2 text-[#FFB800] transition hover:border-[#FFB800] md:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -101,7 +90,7 @@ export function Navbar() {
           id="mobile-nav-drawer"
           role="dialog"
           aria-label="Mobile navigation"
-          className="border-t border-[#00F0FF]/20 bg-[#040C12]/95 px-4 py-4 backdrop-blur-xl md:hidden"
+          className="border-t border-white/15 bg-[#0F1219] px-4 py-4 md:hidden"
         >
           <ul className="flex flex-col gap-2">
             {NAV_ITEMS.map((item) => (
@@ -109,7 +98,7 @@ export function Navbar() {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg border border-transparent px-3 py-2.5 font-mono-hud text-xs uppercase tracking-wider text-[#C6F0F8] transition hover:border-[#00F0FF]/30 hover:bg-[#081A24] hover:text-[#00FF9D]"
+                  className="block rounded-md px-3 py-2.5 font-mono-hud text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#FFB800] hover:text-[#0A0B0F]"
                 >
                   {item.label}
                 </Link>

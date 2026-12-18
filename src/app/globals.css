@@ -1,16 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg-void: #03070a;
-  --bg-panel: #071117;
-  --bg-elevated: #0c1b24;
-  --neon-cyan: #00f0ff;
-  --neon-emerald: #00ff9d;
-  --neon-violet: #a855f7;
-  --border-cyber: rgba(0, 240, 255, 0.22);
-  --border-hot: rgba(0, 255, 157, 0.55);
-  --text-primary: #eafcff;
-  --text-muted: #7ea8b6;
+  --bg-dispatch: #0a0b0f;
+  --bg-console: #13161e;
+  --bg-card: #181c26;
+  --alert-red: #ff3b30;
+  --alert-amber: #ffb800;
+  --alert-blue: #2d7ff9;
+  --ink-ivory: #f6f4ee;
+  --ink-muted: #9aa3b5;
 }
 
 html {
@@ -18,203 +16,110 @@ html {
 }
 
 body {
-  background-color: var(--bg-void);
-  color: var(--text-primary);
+  background-color: var(--bg-dispatch);
+  color: var(--ink-ivory);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), Impact, 'Arial Narrow', sans-serif;
+  letter-spacing: 0.02em;
 }
 
 .font-mono-hud {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Futuristic cyber grid + subtle CRT scanlines */
-.robotic-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
+/* Subtle comic halftone dot texture */
+.halftone-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
-.scanline-overlay {
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 2px,
-    rgba(0, 240, 255, 0.025) 3px,
-    transparent 4px
-  );
-}
-
-/* Chamfered sci-fi robotic armor panel */
-.cyber-cut {
-  clip-path: polygon(
-    0 14px,
-    14px 0,
-    calc(100% - 14px) 0,
-    100% 14px,
-    100% calc(100% - 14px),
-    calc(100% - 14px) 100%,
-    14px 100%,
-    0 calc(100% - 14px)
-  );
-}
-
+/* Punchy comic/dispatch hard-shadow panel */
+.dispatch-panel,
 .hud-card {
   position: relative;
-  background: linear-gradient(160deg, rgba(8, 20, 28, 0.92), rgba(3, 9, 14, 0.96));
-  border: 1px solid var(--border-cyber);
-  box-shadow:
-    inset 0 1px 0 rgba(0, 240, 255, 0.14),
-    0 20px 50px -24px rgba(0, 0, 0, 0.9);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  background: var(--bg-console);
+  border: 2px solid rgba(246, 244, 238, 0.16);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.75);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.hud-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(
-    115deg,
-    rgba(0, 240, 255, 0.06) 0%,
-    transparent 35%,
-    transparent 65%,
-    rgba(168, 85, 247, 0.06) 100%
-  );
-}
-
+.dispatch-panel:hover,
 .hud-card:hover {
-  border-color: var(--border-hot);
-  box-shadow:
-    inset 0 1px 0 rgba(0, 255, 157, 0.25),
-    0 0 32px -12px rgba(0, 240, 255, 0.45),
-    0 24px 55px -24px rgba(0, 0, 0, 0.95);
+  border-color: var(--alert-amber);
+  box-shadow: 8px 8px 0 rgba(255, 184, 0, 0.35);
 }
 
-/* Neon animated gradient border */
 .signal-gradient-border {
   position: relative;
-  background: linear-gradient(120deg, #00ff9d, #00f0ff, #a855f7, #00ff9d);
-  background-size: 260% 260%;
-  animation: neon-border-flow 6s ease infinite;
-  padding: 1.5px;
+  background: linear-gradient(110deg, #ff3b30, #ffb800, #2d7ff9);
+  padding: 2px;
   border-radius: 1rem;
-  box-shadow: 0 0 36px -14px rgba(0, 240, 255, 0.5);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.8);
 }
 
 .signal-gradient-border > .signal-inner {
-  background: linear-gradient(160deg, #07141c, #040b10);
-  border-radius: calc(1rem - 1.5px);
+  background: #11141c;
+  border-radius: calc(1rem - 2px);
 }
 
-@keyframes neon-border-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+/* Diagonal warning hazard stripe accent */
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #ffb800,
+    #ffb800 10px,
+    #0a0b0f 10px,
+    #0a0b0f 20px
+  );
 }
 
-/* Laser scan sweep across hero/background */
-@keyframes laser-scan {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
+@keyframes marquee-slide {
+  from {
+    transform: translateX(0);
   }
-  15% {
-    opacity: 0.7;
-  }
-  85% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(100vh);
-    opacity: 0;
+  to {
+    transform: translateX(-50%);
   }
 }
 
-.animate-laser-scan {
-  animation: laser-scan 7.5s linear infinite;
+.animate-marquee-fast {
+  animation: marquee-slide 22s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-slide 26s linear infinite reverse;
 }
 
 @keyframes pulse-beam {
-  0% {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(220%);
-    opacity: 0;
-  }
+  0% { transform: translateX(-100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(220%); opacity: 0; }
 }
 
 .animate-pulse-beam {
-  animation: pulse-beam 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes spin-reverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 24s linear infinite;
-}
-
-.animate-spin-reverse {
-  animation: spin-reverse 16s linear infinite;
-}
-
-.neon-text-glow {
-  text-shadow:
-    0 0 22px rgba(0, 240, 255, 0.35),
-    0 0 48px rgba(0, 255, 157, 0.18);
+  animation: pulse-beam 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 ::selection {
-  background: #00f0ff;
-  color: #03070a;
+  background: #ffb800;
+  color: #0a0b0f;
 }
 
 :focus-visible {
-  outline: 2px solid #00f0ff;
+  outline: 2px solid #ffb800;
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
+  .animate-marquee-fast,
+  .animate-marquee-reverse,
   .animate-pulse-beam,
-  .animate-laser-scan,
-  .animate-spin-slow,
-  .animate-spin-reverse,
-  .signal-gradient-border,
   .animate-pulse,
   .animate-ping {
     animation: none !important;

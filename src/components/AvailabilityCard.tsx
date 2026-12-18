@@ -8,27 +8,27 @@ interface AvailabilityCardProps {
 }
 
 const TONE_CLASSES: Record<'emerald' | 'cyan' | 'violet' | 'amber', string> = {
-  emerald: 'border-emerald-400/35 bg-emerald-500/10 text-emerald-200',
-  cyan: 'border-cyan-400/35 bg-cyan-500/10 text-cyan-200',
-  violet: 'border-violet-400/35 bg-violet-500/10 text-violet-200',
-  amber: 'border-amber-400/35 bg-amber-500/10 text-amber-200',
+  emerald: 'border-[#FFB800] bg-[#FFB800]/15 text-[#FFB800]',
+  cyan: 'border-[#2D7FF9] bg-[#2D7FF9]/15 text-[#93C5FD]',
+  violet: 'border-[#FF3B30] bg-[#FF3B30]/15 text-[#FCA5A5]',
+  amber: 'border-[#F6F4EE]/35 bg-white/10 text-[#F6F4EE]',
 };
 
 export function AvailabilityCard({ profile }: AvailabilityCardProps) {
   return (
-    <div className="signal-gradient-border shadow-[0_0_40px_-18px_rgba(16,185,129,0.45)]">
+    <div className="signal-gradient-border">
       <div className="signal-inner flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-7">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 font-mono-hud text-xs tracking-wider text-emerald-300">
+          <div className="inline-flex flex-wrap items-center gap-2 font-mono-hud text-xs tracking-wider text-[#FFB800]">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF3B30] opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#FF3B30]" />
             </span>
-            <span className="font-semibold uppercase">{profile.availabilityBadge}</span>
-            <span className="text-[#8EA9A2]">· {profile.availabilityText}</span>
+            <span className="font-bold uppercase text-white">{profile.availabilityBadge}</span>
+            <span className="text-[#9AA3B5]">· {profile.availabilityText}</span>
           </div>
 
-          <h2 className="text-xl font-bold tracking-tight text-[#F0FAF7] sm:text-2xl">
+          <h2 className="font-display text-2xl uppercase tracking-wide text-[#F6F4EE] sm:text-3xl">
             {profile.roleTitle}
           </h2>
 
@@ -36,7 +36,7 @@ export function AvailabilityCard({ profile }: AvailabilityCardProps) {
             {profile.capabilityPills.map((pill) => (
               <span
                 key={pill.label}
-                className={`rounded-full border px-3 py-1 font-mono-hud text-xs font-medium ${TONE_CLASSES[pill.tone]}`}
+                className={`rounded-sm border px-2.5 py-1 font-mono-hud text-xs font-bold ${TONE_CLASSES[pill.tone]}`}
               >
                 {pill.label}
               </span>
@@ -44,13 +44,11 @@ export function AvailabilityCard({ profile }: AvailabilityCardProps) {
           </div>
         </div>
 
-        <div className="flex shrink-0 flex-row items-center gap-4 border-t border-emerald-500/15 pt-4 sm:flex-col sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
-          <div className="scale-125">
-            <SignalBrandMark />
-          </div>
+        <div className="flex shrink-0 flex-row items-center gap-4 border-t border-white/15 pt-4 sm:flex-col sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+          <SignalBrandMark />
           <a
             href={`mailto:${profile.email}`}
-            className="font-mono-hud text-xs text-[#9BB7B0] transition hover:text-emerald-300"
+            className="font-mono-hud text-xs font-bold text-[#D0D5E2] transition hover:text-[#FFB800]"
           >
             {profile.email}
           </a>
