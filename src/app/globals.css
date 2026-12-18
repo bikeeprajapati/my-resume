@@ -1,1 +1,100 @@
 @import "tailwindcss";
+
+:root {
+  --bg-canvas: #060d0b;
+  --bg-card: #0b1714;
+  --bg-elevated: #122620;
+  --border-subtle: rgba(16, 185, 129, 0.16);
+  --border-bright: rgba(6, 182, 212, 0.36);
+  --text-primary: #e6f4f1;
+  --text-muted: #8ea9a2;
+  --signal-emerald: #10b981;
+  --signal-cyan: #06b6d4;
+  --signal-violet: #8b5cf6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-mono-hud {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.robotic-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.signal-gradient-border {
+  position: relative;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.55), rgba(6, 182, 212, 0.55), rgba(139, 92, 246, 0.6));
+  padding: 1px;
+  border-radius: 1rem;
+}
+
+.signal-gradient-border > .signal-inner {
+  background: var(--bg-card);
+  border-radius: calc(1rem - 1px);
+}
+
+.hud-card {
+  background: linear-gradient(180deg, rgba(11, 23, 20, 0.94), rgba(6, 13, 11, 0.96));
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85);
+}
+
+.hud-card:hover {
+  border-color: var(--border-bright);
+}
+
+@keyframes pulse-beam {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-beam {
+  animation: pulse-beam 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+::selection {
+  background: #10b981;
+  color: #04100d;
+}
+
+:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-pulse-beam,
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+}
