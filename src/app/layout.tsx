@@ -15,10 +15,33 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bikeeprajapati.com.np';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'Bikee Prajapati | AI & Agentic Systems Engineer',
   description:
     'Dynamic AI engineering portfolio of Bikee Prajapati showcasing agentic workflows, hybrid RAG pipelines, and production FastAPI inference systems.',
+  alternates: {
+    canonical: '/',
+  },
+  icons: {
+    icon: '/icon.svg',
+  },
+  openGraph: {
+    type: 'website',
+    url: siteUrl,
+    title: 'Bikee Prajapati | AI & Agentic Systems Engineer',
+    description:
+      'Production AI systems, LangGraph agents, hybrid RAG pipelines, and live GitHub telemetry.',
+    siteName: 'Bikee Prajapati',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Bikee Prajapati | AI & Agentic Systems Engineer',
+    description:
+      'Production AI systems, LangGraph agents, hybrid RAG pipelines, and live GitHub telemetry.',
+  },
 };
 
 export default function RootLayout({

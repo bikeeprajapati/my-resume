@@ -1,57 +1,35 @@
-# Bikee Prajapati — Portfolio
+# Bikee Prajapati — Dynamic AI Engineering Portfolio
 
-Personal developer portfolio, live at **[bikeeprajapati.com.np](https://bikeeprajapati.com.np)**.
+Live at **[bikeeprajapati.com.np](https://bikeeprajapati.com.np)** — a self-updating, AI-focused engineering portfolio built with Next.js App Router, Tailwind CSS, Framer Motion, Zod, and server-side ISR for GitHub and Hugging Face telemetry.
 
-A static site with markup, styles, and scripts kept separate — no build step,
-no framework, no dependencies. Deployed via GitHub Pages on a custom domain.
+## Architecture (Option A)
 
-## Structure
+- **Animated Robotic & AI Interface:** Dark obsidian canvas (`#060D0B`) with technical grid lines, emerald-to-cyan-to-violet signal waveforms, animated pipeline visualizer, and `prefers-reduced-motion` support.
+- **Live Automated Sync (ISR):** Server-side GitHub API sync (pinned repos, curated overrides, and non-fork repos tagged `portfolio`) plus live Hugging Face Space runtime status (`Vickypy`), backed by a resilient snapshot in `content/github-fallback.json`.
+- **Git-Backed Structured Content:** Edit `content/profile.json`, `content/experience.json`, `content/education.json`, and `content/projects.json` (all Zod-validated at build/test time) without managing a database.
+- **Contact API (`/api/contact`):** Zod validation, honeypot spam protection, per-IP rate limiting, and Resend email delivery.
 
-```
-.
-├── index.html      # markup only
-├── css/
-│   └── style.css   # all styles, organized by section
-├── js/
-│   └── main.js     # scroll reveals, cursor glow, footer year
-├── resume.pdf       # downloadable résumé, linked from the Résumé section
-├── CNAME            # custom domain config for GitHub Pages
-└── README.md
-```
-
-## Running locally
-
-No build tools needed. Serve the folder with any static server, for example:
+## Running Locally
 
 ```bash
-python3 -m http.server 8000
+cp .env.example .env.local
+npm install
+npm run dev
 ```
 
-Opening `index.html` directly in a browser also works, since there's no
-bundler or module system involved.
+Open `http://localhost:3000`.
 
-## Deployment
+## Verification
 
-Hosted on **GitHub Pages**, served at the custom domain configured in
-`CNAME`. Pushing to `master` triggers an automatic rebuild.
+```bash
+npm test
+npm run lint
+npm run typecheck
+npm run build
+```
 
-## Updating content
+## Deploying to Vercel
 
-- **Projects, tech stack, links** — edit the relevant `<article
-  class="project">` block inside the `#work` section of `index.html`.
-- **Styling** — `css/style.css` is organized top to bottom: variables and
-  reset, typography, nav, hero, animations, sections (about, work, resume,
-  contact), and responsive breakpoints at the bottom of each component.
-- **Behavior** — `js/main.js` handles the footer year, scroll-triggered
-  reveal animations, and the ambient cursor glow. `js/chatbot.js` runs the
-  chat assistant (a scripted, keyword-matched FAQ bot — no API, no backend,
-  nothing leaves the browser). Everything respects `prefers-reduced-motion`.
-- **Résumé** — replace `resume.pdf` with an updated file of the same name.
-
-## Chat assistant
-
-The bottom-right chat widget answers common questions (projects, tech
-stack, résumé, contact) by matching keywords against a fixed list of
-Q&amp;A pairs in `js/chatbot.js` — it is not a live AI and makes no network
-calls. To add or edit answers, update the `FAQ` array at the top of that
-file; each entry is a list of trigger keywords and a reply string.
+1. Import this repository in Vercel.
+2. Add environment variables from `.env.example` (`GITHUB_TOKEN`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `NEXT_PUBLIC_SITE_URL`).
+3. Point `bikeeprajapati.com.np` DNS records to Vercel.
