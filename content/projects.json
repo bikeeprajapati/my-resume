@@ -1,0 +1,160 @@
+{
+  "hiddenRepos": ["bikeeprajapati", "my-resume"],
+  "projects": [
+    {
+      "slug": "dristi-ai-adaptation-engine",
+      "repoName": "dristi-ai-adaptation-engine",
+      "displayTitle": "Dristi AI Adaptation Engine",
+      "tier": "flagship",
+      "category": "Climate & Domain AI",
+      "featuredOrder": 1,
+      "oneLiner": "Domain AI engine that generates grounded climate adaptation strategies from geospatial risk signals and structured policy context.",
+      "problemStatement": "Climate planners need actionable adaptation recommendations tied to localized hazard data rather than generic LLM summaries.",
+      "architectureSteps": [
+        { "stage": "Geospatial Ingestion", "detail": "Normalize regional hazard indicators and PostGIS spatial context." },
+        { "stage": "Hybrid Retrieval", "detail": "Combine semantic vector search with structured policy metadata filtering." },
+        { "stage": "Agentic Synthesis", "detail": "Run stateful LangGraph reasoning nodes to produce structured adaptation plans." },
+        { "stage": "FastAPI Delivery", "detail": "Serve validated JSON outputs with strict schema guarantees." }
+      ],
+      "modelsAndStack": ["Python", "LangGraph", "FastAPI", "Hybrid RAG", "PostgreSQL", "PostGIS"],
+      "engineeringTradeoffs": [
+        "Enforced structured output schemas over freeform prose so downstream dashboards parse recommendations deterministically.",
+        "Combined keyword filtering with dense embeddings to prevent cross region policy hallucinations."
+      ],
+      "evaluationNotes": "Verified citation grounding and schema adherence across regional climate scenarios.",
+      "repoUrl": "https://github.com/bikeeprajapati/dristi-ai-adaptation-engine"
+    },
+    {
+      "slug": "dristi-ai-score-card-engine",
+      "repoName": "dristi-ai-score-card-engine",
+      "displayTitle": "Dristi AI Score Card Engine",
+      "tier": "flagship",
+      "category": "Climate & Domain AI",
+      "featuredOrder": 2,
+      "oneLiner": "Automated climate resilience scoring engine combining deterministic quantitative metrics with explainable AI narratives.",
+      "problemStatement": "Decision makers need reproducible numerical scorecards alongside transparent explanations of why a region scored the way it did.",
+      "architectureSteps": [
+        { "stage": "Metric Calculation", "detail": "Compute deterministic weighted resilience scores in Python." },
+        { "stage": "Evidence Assembly", "detail": "Package factor breakdowns and thresholds as grounded context." },
+        { "stage": "Narrative Generation", "detail": "Generate concise executive explanations strictly bound to calculated numbers." },
+        { "stage": "API Export", "detail": "Expose versioned FastAPI endpoints for scorecard generation." }
+      ],
+      "modelsAndStack": ["Python", "FastAPI", "PostgreSQL", "LLM Evaluation", "Docker"],
+      "engineeringTradeoffs": [
+        "Kept all arithmetic strictly inside deterministic Python code instead of letting LLMs compute scores.",
+        "Separated scoring logic from narrative generation so model swaps never alter numerical outputs."
+      ],
+      "evaluationNotes": "Deterministic scoring guarantees identical numerical outputs across repeated runs.",
+      "repoUrl": "https://github.com/bikeeprajapati/dristi-ai-score-card-engine"
+    },
+    {
+      "slug": "mail-agent",
+      "repoName": "Mail-agent",
+      "displayTitle": "Mail Agent Autonomous Workflow",
+      "tier": "flagship",
+      "category": "Agentic Workflows",
+      "featuredOrder": 3,
+      "oneLiner": "Stateful agentic email assistant built with LangGraph, FastAPI, and PostgreSQL for triage, drafting, and tool execution.",
+      "problemStatement": "Inbox triage requires stateful context, tool safety checks, and persistent audit logs rather than single prompt wrappers.",
+      "architectureSteps": [
+        { "stage": "Message Intake", "detail": "Parse incoming threads and extract sender intent and priority." },
+        { "stage": "LangGraph State Machine", "detail": "Route between classification, retrieval, draft generation, and human approval gates." },
+        { "stage": "PostgreSQL Persistence", "detail": "Store thread memory, agent checkpoints, and audit logs." },
+        { "stage": "FastAPI Service", "detail": "Expose async endpoints containerized for local and cloud deployment." }
+      ],
+      "modelsAndStack": ["Python", "LangGraph", "FastAPI", "PostgreSQL", "Docker"],
+      "engineeringTradeoffs": [
+        "Added explicit human review checkpoints before outbound sends to eliminate unintended autonomous emails.",
+        "Persisted graph state in PostgreSQL so multi step workflows survive restarts cleanly."
+      ],
+      "evaluationNotes": "Tested end to end across triage, draft refinement, and state recovery flows.",
+      "repoUrl": "https://github.com/bikeeprajapati/Mail-agent"
+    },
+    {
+      "slug": "docmind",
+      "repoName": "docmind",
+      "displayTitle": "DocMind From Scratch RAG Engine",
+      "tier": "flagship",
+      "category": "RAG & Search",
+      "featuredOrder": 4,
+      "oneLiner": "Retrieval augmented PDF question answering engine built from scratch without LangChain to master chunking, FAISS indexing, and generation.",
+      "problemStatement": "High level RAG frameworks obscure chunk boundary artifacts, embedding drift, and retrieval ranking failures.",
+      "architectureSteps": [
+        { "stage": "PDF Extraction", "detail": "Parse raw document pages cleanly with PyMuPDF and overlap chunking." },
+        { "stage": "Embedding Layer", "detail": "Encode chunks with HuggingFace MiniLM sentence transformers." },
+        { "stage": "FAISS Indexing", "detail": "Perform low latency top k similarity search in FAISS." },
+        { "stage": "Mistral Generation", "detail": "Serve grounded answers via FastAPI containerized on Hugging Face Spaces." }
+      ],
+      "modelsAndStack": ["Python", "PyMuPDF", "FAISS", "HuggingFace", "Mistral", "FastAPI", "Docker"],
+      "engineeringTradeoffs": [
+        "Deliberately avoided LangChain abstractions so every retrieval stage could be inspected and tuned directly.",
+        "Packaged the full inference stack into a Docker container published to both Docker Hub and Hugging Face Spaces."
+      ],
+      "evaluationNotes": "Live public Space deployed at Vickypy on Hugging Face with containerized parity on Docker Hub.",
+      "demoUrl": "https://huggingface.co/spaces/Vickypy/docmind-pdf-chatbot",
+      "dockerUrl": "https://hub.docker.com/r/bikeeprajapati1/docmind",
+      "hfSpaceId": "Vickypy/docmind-pdf-chatbot",
+      "repoUrl": "https://github.com/bikeeprajapati"
+    },
+    {
+      "slug": "readme-generator",
+      "repoName": "readme-generator",
+      "displayTitle": "AI Repository README Generator",
+      "tier": "featured",
+      "category": "MLOps & Backend",
+      "featuredOrder": 5,
+      "oneLiner": "Async FastAPI service that inspects public GitHub repositories and generates structured README documentation with multi model fallback.",
+      "problemStatement": "Maintaining clear repository documentation falls behind during fast iteration, and single model APIs fail unpredictably under load.",
+      "architectureSteps": [
+        { "stage": "Repository Scan", "detail": "Inspect public GitHub file trees and manifest metadata." },
+        { "stage": "LLM Pipeline", "detail": "Generate structured Markdown sections using Mistral and Flan T5." },
+        { "stage": "Resilient Fallback", "detail": "Automatically switch model backends when a primary endpoint times out." }
+      ],
+      "modelsAndStack": ["Python", "FastAPI", "LangChain", "HuggingFace", "Docker"],
+      "engineeringTradeoffs": [
+        "Built explicit fallback routing between Flan T5 and Mistral so generation degrades gracefully during provider outages."
+      ],
+      "repoUrl": "https://github.com/bikeeprajapati/readme-generator"
+    },
+    {
+      "slug": "dev-weekends-lms",
+      "repoName": "dev-weekends-lms",
+      "displayTitle": "Dev Weekends LMS",
+      "tier": "foundation",
+      "category": "Full-Stack Foundations",
+      "featuredOrder": 10,
+      "oneLiner": "Full stack learning management platform with Stripe payments, VdoCipher video DRM, real time notifications, and analytics.",
+      "problemStatement": "Online course platforms require secure video streaming, reliable payment webhooks, and synchronized client caches across user roles.",
+      "architectureSteps": [
+        { "stage": "Next.js Client", "detail": "Course discovery, video playback, reviews, and Q and A threads." },
+        { "stage": "Express API", "detail": "TypeScript REST backend with MongoDB, Redis, and Socket.IO." },
+        { "stage": "Container Delivery", "detail": "Dockerized backend with automated GitHub Actions pipelines." }
+      ],
+      "modelsAndStack": ["Next.js", "TypeScript", "Express", "MongoDB", "Stripe", "Socket.IO", "Docker"],
+      "engineeringTradeoffs": [
+        "Debugged production Stripe checkout hangs, cross site cookie issues, and stale RTK Query logout race conditions."
+      ],
+      "demoUrl": "https://lms-platform-two-psi.vercel.app"
+    },
+    {
+      "slug": "shopo-marketplace",
+      "repoName": "shopo-marketplace",
+      "displayTitle": "ShopO Multivendor Marketplace",
+      "tier": "foundation",
+      "category": "Full-Stack Foundations",
+      "featuredOrder": 11,
+      "oneLiner": "Three role multivendor marketplace supporting buyers, sellers, and admins with real time chat, coupons, refunds, and payments.",
+      "problemStatement": "Coordinating live messaging, payment providers, and inventory across three separate deployed services introduces subtle race conditions.",
+      "architectureSteps": [
+        { "stage": "React Storefront", "detail": "Buyer, seller, and admin dashboards deployed on Vercel." },
+        { "stage": "MERN Backend", "detail": "Order lifecycle, refunds, Stripe, and PayPal integrations." },
+        { "stage": "Socket Service", "detail": "Dedicated Socket.IO server for real time buyer seller chat." }
+      ],
+      "modelsAndStack": ["MongoDB", "Express", "React", "Node.js", "Socket.IO", "Stripe"],
+      "engineeringTradeoffs": [
+        "Resolved Mongoose 9 breaking changes, a major UI library migration, and cross origin Socket.IO configuration across three services."
+      ],
+      "demoUrl": "https://multivendor-mern-ashy.vercel.app"
+    }
+  ]
+}

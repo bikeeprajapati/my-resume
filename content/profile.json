@@ -1,0 +1,28 @@
+{
+  "name": "Bikee Prajapati",
+  "handle": "bikeeprajapati",
+  "roleTitle": "AI and Agentic Systems Engineer",
+  "headline": "Building production AI systems, agentic workflows, and hybrid RAG pipelines.",
+  "bio": "AI Associate at 28Softwares based in Kathmandu, Nepal. I design and deploy LangGraph agents, hybrid retrieval engines, and FastAPI inference services built for reliability under real production traffic.",
+  "location": "Kathmandu, Nepal",
+  "email": "workwithbikee@gmail.com",
+  "availabilityStatus": "open",
+  "availabilityBadge": "OPEN TO WORK",
+  "availabilityText": "Available for remote full time and contract AI engineering roles.",
+  "githubUsername": "bikeeprajapati",
+  "huggingFaceUsername": "Vickypy",
+  "primaryHfSpaceId": "Vickypy/docmind-pdf-chatbot",
+  "pipelineNodes": ["Query", "Hybrid RAG", "LangGraph", "FastAPI"],
+  "capabilityPills": [
+    { "label": "RAG & LangGraph Agents", "tone": "emerald" },
+    { "label": "Python · FastAPI", "tone": "cyan" },
+    { "label": "FAISS · PostGIS", "tone": "violet" },
+    { "label": "Next.js · Docker", "tone": "amber" }
+  ],
+  "resumePath": "/resume.pdf",
+  "socials": {
+    "github": "https://github.com/bikeeprajapati",
+    "linkedin": "https://www.linkedin.com/in/bikee-prajapati9898/",
+    "huggingFace": "https://huggingface.co/Vickypy"
+  }
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "28softwares-ai-associate",
+    "company": "28Softwares",
+    "role": "AI Associate",
+    "type": "Contract",
+    "period": "2026 to Present",
+    "location": "Kathmandu, Nepal",
+    "summary": "Designing and shipping production AI systems, retrieval pipelines, and backend inference services for real client workloads.",
+    "highlights": [
+      "Engineered climate risk and scoring workflows combining structured data engines with LLM orchestration.",
+      "Built async FastAPI inference services with deterministic fallback paths and schema validation.",
+      "Integrated vector search, geospatial queries, and container deployment pipelines for reliable delivery."
+    ],
+    "stack": ["Python", "LangGraph", "FastAPI", "PostgreSQL", "Hybrid RAG", "Docker"],
+    "current": true
+  },
+  {
+    "id": "dev-weekends-fellowship",
+    "company": "Dev Weekends Fellowship",
+    "role": "Engineering Mentee",
+    "type": "Fellowship",
+    "period": "2025 to 2026",
+    "location": "Remote",
+    "summary": "Shipped production web and AI systems with containerized backends, automated delivery pipelines, and code reviews.",
+    "highlights": [
+      "Containerized backend services with Docker and wired GitHub Actions pipelines for continuous delivery.",
+      "Resolved production payment hangs, cross site cookie failures, and state cache race conditions."
+    ],
+    "stack": ["Next.js", "TypeScript", "Node.js", "Docker", "GitHub Actions"],
+    "current": false
+  },
+  {
+    "id": "ai-and-drupal-engineering",
+    "company": "Production AI Internship and Drupal Engineering",
+    "role": "AI Intern and Backend Developer",
+    "type": "Internship and Production Stint",
+    "period": "2024 to 2025",
+    "location": "Kathmandu, Nepal",
+    "summary": "Completed an applied AI internship focused on retrieval pipelines and shipped a custom Drupal module suite in production.",
+    "highlights": [
+      "Built and evaluated document retrieval workflows from raw PDF extraction through vector indexing.",
+      "Delivered a custom Drupal module suite maintained under live production traffic."
+    ],
+    "stack": ["Python", "FAISS", "HuggingFace", "FastAPI", "Drupal"],
+    "current": false
+  }
+]

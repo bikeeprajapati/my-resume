@@ -1,0 +1,72 @@
+{
+  "capturedAt": "2026-12-18T00:00:00Z",
+  "profile": {
+    "avatarUrl": "https://avatars.githubusercontent.com/u/bikeeprajapati",
+    "bio": "AI and Agentic Systems Engineer building production RAG pipelines, LangGraph workflows, and FastAPI inference services.",
+    "location": "Kathmandu, Nepal",
+    "publicRepos": 35,
+    "followers": 2
+  },
+  "repos": [
+    {
+      "name": "dristi-ai-adaptation-engine",
+      "description": "Climate adaptation recommendation engine using hybrid RAG and LangGraph.",
+      "url": "https://github.com/bikeeprajapati/dristi-ai-adaptation-engine",
+      "homepageUrl": null,
+      "primaryLanguage": "Python",
+      "topics": ["portfolio", "langgraph", "rag", "fastapi", "climate-ai"],
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-12-15T10:00:00Z",
+      "defaultBranch": "main",
+      "isPinned": true,
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "dristi-ai-score-card-engine",
+      "description": "Climate resilience scorecard engine combining deterministic metrics with LLM narratives.",
+      "url": "https://github.com/bikeeprajapati/dristi-ai-score-card-engine",
+      "homepageUrl": null,
+      "primaryLanguage": "Python",
+      "topics": ["portfolio", "fastapi", "postgresql", "climate-ai"],
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-12-12T08:00:00Z",
+      "defaultBranch": "main",
+      "isPinned": true,
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "Mail-agent",
+      "description": "Autonomous email triage and drafting agent built with LangGraph, FastAPI, and PostgreSQL.",
+      "url": "https://github.com/bikeeprajapati/Mail-agent",
+      "homepageUrl": null,
+      "primaryLanguage": "Python",
+      "topics": ["portfolio", "langgraph", "fastapi", "postgresql", "ai-agents"],
+      "stars": 2,
+      "forks": 0,
+      "pushedAt": "2026-12-10T14:30:00Z",
+      "defaultBranch": "main",
+      "isPinned": true,
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "readme-generator",
+      "description": "Async FastAPI repository README generator using Flan T5 and Mistral.",
+      "url": "https://github.com/bikeeprajapati/readme-generator",
+      "homepageUrl": null,
+      "primaryLanguage": "Python",
+      "topics": ["portfolio", "fastapi", "langchain", "huggingface"],
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-09-01T12:00:00Z",
+      "defaultBranch": "main",
+      "isPinned": false,
+      "isFork": false,
+      "isArchived": false
+    }
+  ]
+}

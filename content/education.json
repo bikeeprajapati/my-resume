@@ -1,0 +1,17 @@
+[
+  {
+    "id": "shanker-dev-campus",
+    "institution": "Shanker Dev Campus",
+    "university": "Tribhuvan University",
+    "degree": "Bachelor of Information Management",
+    "graduationDate": "December 2026",
+    "location": "Kathmandu, Nepal",
+    "summary": "Focused on software engineering, database systems, applied machine learning, and production system architecture.",
+    "focusAreas": [
+      "Applied Machine Learning",
+      "Information Retrieval and RAG",
+      "Distributed Backend Systems",
+      "Database Design"
+    ]
+  }
+]
