@@ -1,8 +1,9 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Activity, ArrowRight, Cpu, FileText, GitBranch, Github, Zap } from 'lucide-react';
+import { Activity, ArrowDown, ArrowRight, Cpu, FileText, GitBranch, Github, Zap } from 'lucide-react';
 import type { ProfileData } from '@/lib/content';
 import type { LiveProfileTelemetry } from '@/lib/github';
 import type { HfSpaceStatus } from '@/lib/huggingface';
@@ -22,62 +23,139 @@ function getHfBadgeStyle(status: HfSpaceStatus): { dot: string; label: string } 
     case 'BUILDING':
       return { dot: 'bg-[#2D7FF9]', label: 'HF Space Building' };
     case 'SLEEPING':
-      return { dot: 'bg-[#FFB800]', label: 'HF Space Sleeping' };
+      return { dot: 'bg-[#F5C542]', label: 'HF Space Sleeping' };
     case 'PAUSED':
       return { dot: 'bg-zinc-400', label: 'HF Space Paused' };
     default:
-      return { dot: 'bg-[#FFB800]', label: 'HF Space Ready' };
+      return { dot: 'bg-[#F5C542]', label: 'HF Space Ready' };
   }
+}
+
+/** AdHoc-style plastic model-kit sprue-frame logo badge */
+function SprueLogoBadge() {
+  return (
+    <div className="relative inline-flex items-center justify-center">
+      <svg
+        viewBox="0 0 340 108"
+        className="h-16 w-auto drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)] sm:h-20 md:h-24"
+        fill="none"
+        aria-hidden="true"
+      >
+        {/* Outer yellow sprue frame with inner connector tabs */}
+        <rect
+          x="6"
+          y="6"
+          width="328"
+          height="96"
+          rx="10"
+          stroke="#F5C542"
+          strokeWidth="5"
+        />
+        {/* Model-kit connector tabs */}
+        <line x1="6" y1="54" x2="26" y2="54" stroke="#F5C542" strokeWidth="4" />
+        <line x1="314" y1="54" x2="334" y2="54" stroke="#F5C542" strokeWidth="4" />
+        <line x1="112" y1="6" x2="112" y2="18" stroke="#F5C542" strokeWidth="4" />
+        <line x1="228" y1="6" x2="228" y2="18" stroke="#F5C542" strokeWidth="4" />
+        <line x1="170" y1="90" x2="170" y2="102" stroke="#F5C542" strokeWidth="4" />
+      </svg>
+      <span className="font-display pointer-events-none absolute text-5xl uppercase tracking-[0.14em] text-[#F5C542] drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] sm:text-6xl md:text-7xl">
+        BIKEE
+      </span>
+    </div>
+  );
 }
 
 export function HeroConsole({ profile, telemetry, hfStatus }: HeroConsoleProps) {
   const prefersReducedMotion = useReducedMotion();
   const hfBadge = getHfBadgeStyle(hfStatus);
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return;
+    const nx = (event.clientX / window.innerWidth - 0.5) * -18;
+    const ny = (event.clientY / window.innerHeight - 0.5) * -12;
+    setParallax({ x: nx, y: ny });
+  };
 
   return (
-    <section id="overview" className="mx-auto max-w-6xl space-y-6 px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
-      {/* Bold AdHoc-Style Cinematic Title Card */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
-        className="dispatch-panel relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#141926] via-[#0F121A] to-[#1A1014] p-6 sm:p-10"
+    <section id="overview" className="relative">
+      {/* FULL-VIEWPORT 100vh CINEMATIC ANIMATED HERO SCENE (AdHoc Studio style) */}
+      <div
+        onMouseMove={handleMouseMove}
+        className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#0A0B0F]"
       >
-        {/* Top alert strip */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-white/10 pb-5">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-sm bg-[#FF3B30] px-3 py-1 font-mono-hud text-xs font-bold uppercase tracking-widest text-white shadow-[3px_3px_0_#000]">
-              <Zap className="h-3.5 w-3.5" />
-              BUILDING AI
-            </span>
-            <span className="font-mono-hud text-xs font-bold uppercase tracking-wider text-[#FFB800]">
-              BIKEEPRAJAPATI.COM.NP // DISPATCH HQ
-            </span>
-          </div>
+        {/* Animated cel-shaded backdrop with Ken Burns motion + mouse parallax + optional /hero.mp4 */}
+        <motion.div
+          animate={prefersReducedMotion ? undefined : { x: parallax.x, y: parallax.y }}
+          transition={{ type: 'spring', stiffness: 60, damping: 20 }}
+          className="pointer-events-none absolute -inset-6"
+        >
+          {/* Poster / animated 2D cel-shaded artwork */}
+          <div
+            className="animate-ken-burns h-full w-full bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: "url('/hero-scene.jpg')" }}
+          />
 
-          <PipelineVisualizer nodes={profile.pipelineNodes} />
+          {/* Automatic looping video overlay if public/hero.mp4 is added */}
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/hero-scene.jpg"
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700"
+            onCanPlay={(e) => {
+              e.currentTarget.style.opacity = '1';
+            }}
+          >
+            <source src="/hero.mp4" type="video/mp4" />
+          </video>
+        </motion.div>
+
+        {/* Subtle animated film grain + cinematic edge vignettes */}
+        <div aria-hidden="true" className="animate-film-grain pointer-events-none absolute inset-0" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,11,15,0.72)_0%,rgba(10,11,15,0.12)_28%,rgba(10,11,15,0.15)_62%,rgba(10,11,15,0.96)_100%)]"
+        />
+
+        {/* Top-Center Floating Yellow Sprue Logo (positioned right above the protagonist's head) */}
+        <div className="relative z-10 flex flex-col items-center px-4 pt-20 text-center sm:pt-24">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92, y: -10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <SprueLogoBadge />
+          </motion.div>
         </div>
 
-        {/* Giant Graphic-Novel Display Title */}
-        <div className="mt-8 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-8">
-            <h1 className="font-display text-6xl uppercase leading-[0.92] tracking-wide text-[#F6F4EE] sm:text-7xl lg:text-8xl">
-              {profile.name}
-              <span className="block text-[#FFB800]">AI DISPATCHER.</span>
-            </h1>
+        {/* Bottom Cinematic Overlay Bar */}
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-8 pt-40 sm:px-6 sm:pb-10">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl space-y-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-sm bg-[#FF3B30] px-2.5 py-1 font-mono-hud text-[11px] font-bold uppercase tracking-widest text-white shadow-[3px_3px_0_#000]">
+                  <Zap className="h-3 w-3" />
+                  BUILDING AI
+                </span>
+                <span className="font-mono-hud text-xs font-semibold text-[#F5C542]">
+                  {profile.headline}
+                </span>
+              </div>
 
-            <p className="font-mono-hud text-sm font-bold text-[#93C5FD] sm:text-base">
-              {profile.headline}
-            </p>
+              <h1 className="font-display text-4xl uppercase tracking-wide text-[#F6F4EE] drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] sm:text-5xl lg:text-6xl">
+                {profile.name}
+              </h1>
 
-            <p className="max-w-2xl text-base leading-relaxed text-[#CBD2E0] sm:text-lg">
-              {profile.bio}
-            </p>
+              <PipelineVisualizer nodes={profile.pipelineNodes} />
+            </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="#flagship"
-                className="inline-flex items-center gap-2 rounded-md border-2 border-[#0A0B0F] bg-[#FFB800] px-6 py-3 font-mono-hud text-xs font-bold uppercase tracking-wider text-[#0A0B0F] shadow-[4px_4px_0_#000] transition hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#000]"
+                className="inline-flex items-center gap-2 rounded-md border-2 border-[#0A0B0F] bg-[#F5C542] px-5 py-2.5 font-mono-hud text-xs font-bold uppercase tracking-wider text-[#0A0B0F] shadow-[4px_4px_0_#000] transition hover:brightness-110"
               >
                 Meet the AI Squad
                 <ArrowRight className="h-4 w-4" />
@@ -86,16 +164,16 @@ export function HeroConsole({ profile, telemetry, hfStatus }: HeroConsoleProps) 
                 href={profile.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border-2 border-[#F6F4EE]/30 bg-[#13161E] px-5 py-3 font-mono-hud text-xs font-bold uppercase tracking-wider text-white shadow-[4px_4px_0_#000] transition hover:border-[#FFB800] hover:text-[#FFB800]"
+                className="inline-flex items-center gap-2 rounded-md border-2 border-[#F5C542]/60 bg-black/70 px-4 py-2.5 font-mono-hud text-xs font-bold uppercase text-[#F5C542] backdrop-blur transition hover:bg-[#F5C542] hover:text-[#0A0B0F]"
               >
-                <FileText className="h-4 w-4 text-[#FF3B30]" />
-                View Résumé
+                <FileText className="h-4 w-4" />
+                Résumé
               </a>
               <a
                 href={profile.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border-2 border-[#2D7FF9]/50 bg-[#2D7FF9]/15 px-5 py-3 font-mono-hud text-xs font-bold uppercase tracking-wider text-[#93C5FD] transition hover:bg-[#2D7FF9] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-md border-2 border-white/25 bg-black/70 px-4 py-2.5 font-mono-hud text-xs font-bold uppercase text-white backdrop-blur transition hover:border-white"
               >
                 <Github className="h-4 w-4" />
                 GitHub
@@ -103,62 +181,88 @@ export function HeroConsole({ profile, telemetry, hfStatus }: HeroConsoleProps) 
             </div>
           </div>
 
-          {/* Right Live Dispatch Status Box */}
-          <div className="space-y-3 rounded-xl border-2 border-white/15 bg-black/50 p-4 font-mono-hud text-xs lg:col-span-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-2 text-[10px] font-bold uppercase tracking-widest text-[#FFB800]">
-              <span>LIVE TELEMETRY</span>
-              <span className="text-[#FF3B30]">● REC</span>
-            </div>
-
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[#9AA3B5]">
-                <GitBranch className="h-3.5 w-3.5 text-[#FFB800]" />
-                Building
-              </span>
-              {telemetry.currentlyBuildingRepo ? (
-                <a
-                  href={telemetry.currentlyBuildingRepo.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="max-w-[170px] truncate font-bold text-white hover:text-[#FFB800]"
-                >
-                  {telemetry.currentlyBuildingRepo.name}
-                </a>
-              ) : (
-                <span className="font-bold text-white">Active</span>
-              )}
-            </div>
-
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[#9AA3B5]">
-                <Cpu className="h-3.5 w-3.5 text-[#2D7FF9]" />
-                HF Space
-              </span>
-              <a
-                href={`https://huggingface.co/spaces/${profile.primaryHfSpaceId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-bold text-[#93C5FD] hover:text-white"
-              >
-                <span className={`h-2 w-2 rounded-full ${hfBadge.dot}`} />
-                {hfBadge.label}
-              </a>
-            </div>
-
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[#9AA3B5]">
-                <Activity className="h-3.5 w-3.5 text-[#FF3B30]" />
-                Repos
-              </span>
-              <span className="font-bold text-white">
-                {telemetry.publicRepos} Public · {telemetry.fromFallback ? 'CACHED' : 'LIVE'}
-              </span>
-            </div>
+          <div className="mt-6 flex justify-center">
+            <a
+              href="#telemetry"
+              className="inline-flex items-center gap-1.5 font-mono-hud text-[10px] font-bold uppercase tracking-[0.25em] text-[#F5C542]/80 transition hover:text-white"
+            >
+              SCROLL TO DISPATCH
+              <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
+            </a>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <AvailabilityCard profile={profile} />
+      {/* Live Telemetry & Availability Card directly below the cinematic 100vh opening */}
+      <div id="telemetry" className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="dispatch-panel flex items-center justify-between rounded-xl px-4 py-3.5">
+            <div className="flex min-w-0 items-center gap-3">
+              <GitBranch className="h-4 w-4 shrink-0 text-[#F5C542]" />
+              <div className="min-w-0">
+                <div className="font-mono-hud text-[10px] font-bold uppercase tracking-widest text-[#9AA3B5]">
+                  Currently Building
+                </div>
+                {telemetry.currentlyBuildingRepo ? (
+                  <a
+                    href={telemetry.currentlyBuildingRepo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block truncate font-mono-hud text-xs font-bold text-white hover:text-[#F5C542]"
+                  >
+                    {telemetry.currentlyBuildingRepo.name}
+                  </a>
+                ) : (
+                  <span className="font-mono-hud text-xs text-white">Active</span>
+                )}
+              </div>
+            </div>
+            <span className="rounded-sm bg-[#FF3B30] px-1.5 py-0.5 font-mono-hud text-[10px] font-bold text-white">
+              LIVE
+            </span>
+          </div>
+
+          <div className="dispatch-panel flex items-center justify-between rounded-xl px-4 py-3.5">
+            <div className="flex items-center gap-3">
+              <Cpu className="h-4 w-4 shrink-0 text-[#2D7FF9]" />
+              <div>
+                <div className="font-mono-hud text-[10px] font-bold uppercase tracking-widest text-[#9AA3B5]">
+                  Hugging Face Demo
+                </div>
+                <a
+                  href={`https://huggingface.co/spaces/${profile.primaryHfSpaceId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono-hud text-xs font-bold text-[#93C5FD] hover:text-white"
+                >
+                  <span className={`h-2 w-2 rounded-full ${hfBadge.dot}`} />
+                  {hfBadge.label}
+                </a>
+              </div>
+            </div>
+            <span className="font-mono-hud text-[10px] text-[#9AA3B5]">{profile.huggingFaceUsername}</span>
+          </div>
+
+          <div className="dispatch-panel flex items-center justify-between rounded-xl px-4 py-3.5">
+            <div className="flex items-center gap-3">
+              <Activity className="h-4 w-4 shrink-0 text-[#FF3B30]" />
+              <div>
+                <div className="font-mono-hud text-[10px] font-bold uppercase tracking-widest text-[#9AA3B5]">
+                  GitHub Telemetry
+                </div>
+                <div className="font-mono-hud text-xs font-bold text-white">
+                  {telemetry.publicRepos} Public Repos · {telemetry.location}
+                </div>
+              </div>
+            </div>
+            <span className="rounded-sm border border-[#F5C542]/40 px-1.5 py-0.5 font-mono-hud text-[10px] font-bold text-[#F5C542]">
+              {telemetry.fromFallback ? 'CACHED' : 'SYNCED'}
+            </span>
+          </div>
+        </div>
+
+        <AvailabilityCard profile={profile} />
+      </div>
     </section>
   );
 }

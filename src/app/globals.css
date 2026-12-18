@@ -115,11 +115,42 @@ body {
   outline-offset: 2px;
 }
 
+@keyframes ken-burns-float {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-float 20s ease-in-out infinite;
+}
+
+@keyframes film-flicker {
+  0%, 100% { opacity: 0.14; }
+  45% { opacity: 0.2; }
+  50% { opacity: 0.12; }
+  75% { opacity: 0.18; }
+}
+
+.animate-film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+  animation: film-flicker 0.8s steps(3) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-marquee-fast,
   .animate-marquee-reverse,
   .animate-pulse-beam,
+  .animate-ken-burns,
+  .animate-film-grain,
   .animate-pulse,
   .animate-ping {
     animation: none !important;

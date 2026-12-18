@@ -40,7 +40,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
     : null;
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 sm:py-14">
+    <main className="mx-auto max-w-5xl space-y-8 px-4 pb-14 pt-24 sm:px-6 sm:pt-28">
       <Link
         href="/#explorer"
         className="inline-flex items-center gap-2 font-mono-hud text-xs text-emerald-300 transition hover:text-cyan-300"
