@@ -13,9 +13,14 @@ Thumbs.db
 # Env files (if any tooling gets added later)
 .env
 .env.local
+.env*.local
 
-# Node (if any tooling gets added later)
+# Node / Next.js / Tests
 node_modules/
+.next/
+out/
+coverage/
+next-env.d.ts
 
 # Worktrees & local agent scratch
 .worktrees/
