@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Activity, ArrowDown, ArrowRight, Cpu, FileText, GitBranch, Github, Zap } from 'lucide-react';
@@ -70,6 +70,15 @@ export function HeroConsole({ profile, telemetry, hfStatus }: HeroConsoleProps) 
   const prefersReducedMotion = useReducedMotion();
   const hfBadge = getHfBadgeStyle(hfStatus);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const [videoReady, setVideoReady] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (el && el.readyState >= 2) {
+      setVideoReady(true);
+    }
+  }, []);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     if (prefersReducedMotion) return;
@@ -91,7 +100,11 @@ export function HeroConsole({ profile, telemetry, hfStatus }: HeroConsoleProps) 
           transition={{ type: 'spring', stiffness: 55, damping: 18 }}
           className="pointer-events-none absolute -inset-8"
         >
-          <div className="animate-ken-burns relative h-full w-full">
+          <div
+            className={`animate-ken-burns relative h-full w-full transition-opacity duration-700 ${
+              videoReady ? 'opacity-0' : 'opacity-100'
+            }`}
+          >
             {/* Base 2D cel-shaded scene */}
             <div
               className="h-full w-full bg-cover bg-center bg-no-repeat"
@@ -128,18 +141,20 @@ export function HeroConsole({ profile, telemetry, hfStatus }: HeroConsoleProps) 
             />
           </div>
 
-          {/* Automatic looping video overlay if public/hero.mp4 is added */}
+          {/* Automatic looping video overlay when public/hero.mp4 is present */}
           <video
+            ref={videoRef}
             autoPlay
             loop
             muted
             playsInline
             poster="/hero-scene.jpg"
             aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700"
-            onCanPlay={(e) => {
-              e.currentTarget.style.opacity = '1';
-            }}
+            onLoadedData={() => setVideoReady(true)}
+            onCanPlay={() => setVideoReady(true)}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+              videoReady ? 'opacity-100' : 'opacity-0'
+            }`}
           >
             <source src="/hero.mp4" type="video/mp4" />
           </video>
