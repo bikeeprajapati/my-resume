@@ -8,6 +8,7 @@ import type { ProfileData } from '@/lib/content';
 import type { LiveProfileTelemetry } from '@/lib/github';
 import type { HfSpaceStatus } from '@/lib/huggingface';
 import { AvailabilityCard } from './AvailabilityCard';
+import { HeroVfxCanvas } from './HeroVfxCanvas';
 import { PipelineVisualizer } from './PipelineVisualizer';
 
 interface HeroConsoleProps {
@@ -84,17 +85,48 @@ export function HeroConsole({ profile, telemetry, hfStatus }: HeroConsoleProps) 
         onMouseMove={handleMouseMove}
         className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#0A0B0F]"
       >
-        {/* Animated cel-shaded backdrop with Ken Burns motion + mouse parallax + optional /hero.mp4 */}
+        {/* Animated cel-shaded backdrop with lively camera sway + mapped scene lights + optional /hero.mp4 */}
         <motion.div
           animate={prefersReducedMotion ? undefined : { x: parallax.x, y: parallax.y }}
-          transition={{ type: 'spring', stiffness: 60, damping: 20 }}
-          className="pointer-events-none absolute -inset-6"
+          transition={{ type: 'spring', stiffness: 55, damping: 18 }}
+          className="pointer-events-none absolute -inset-8"
         >
-          {/* Poster / animated 2D cel-shaded artwork */}
-          <div
-            className="animate-ken-burns h-full w-full bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/hero-scene.jpg')" }}
-          />
+          <div className="animate-ken-burns relative h-full w-full">
+            {/* Base 2D cel-shaded scene */}
+            <div
+              className="h-full w-full bg-cover bg-center bg-no-repeat"
+              style={{ backgroundImage: "url('/hero-scene.jpg')" }}
+            />
+
+            {/* Mapped live light pulses synced to the exact robots, drones, and workshop tubes */}
+            {/* 1. Cobalt drone plasma thrusters (upper right) */}
+            <div
+              aria-hidden="true"
+              className="animate-glow-pulse absolute left-[65%] top-[33%] h-32 w-32 rounded-full bg-[#38BDF8]/45 blur-2xl mix-blend-screen"
+            />
+            {/* 2. White hovering AI orb beside Bikee */}
+            <div
+              aria-hidden="true"
+              className="animate-glow-pulse absolute left-[57%] top-[51%] h-24 w-24 rounded-full bg-[#FFF8DB]/55 blur-xl mix-blend-screen"
+              style={{ animationDelay: '0.7s' }}
+            />
+            {/* 3. Green robot's glowing tablet screen (lower left) */}
+            <div
+              aria-hidden="true"
+              className="animate-glow-pulse absolute left-[17%] top-[62%] h-36 w-36 rounded-full bg-[#4ADE80]/35 blur-2xl mix-blend-screen"
+              style={{ animationDelay: '1.2s' }}
+            />
+            {/* 4. Overhead warm & cool workshop fluorescent tube flicker */}
+            <div
+              aria-hidden="true"
+              className="animate-tube-flicker absolute left-[2%] top-[24%] h-28 w-44 rounded-full bg-[#FFB800]/35 blur-3xl mix-blend-screen"
+            />
+            <div
+              aria-hidden="true"
+              className="animate-tube-flicker absolute right-[2%] top-[24%] h-28 w-44 rounded-full bg-[#38BDF8]/35 blur-3xl mix-blend-screen"
+              style={{ animationDelay: '2.1s' }}
+            />
+          </div>
 
           {/* Automatic looping video overlay if public/hero.mp4 is added */}
           <video
@@ -112,6 +144,9 @@ export function HeroConsole({ profile, telemetry, hfStatus }: HeroConsoleProps) 
             <source src="/hero.mp4" type="video/mp4" />
           </video>
         </motion.div>
+
+        {/* Live 60fps floating workshop dust motes & plasma sparks */}
+        <HeroVfxCanvas />
 
         {/* Subtle animated film grain + cinematic edge vignettes */}
         <div aria-hidden="true" className="animate-film-grain pointer-events-none absolute inset-0" />
